@@ -1,0 +1,177 @@
+import React from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { User, LogOut, Bell, Shield, HelpCircle, Moon } from 'lucide-react-native';
+import { useAuth } from '../auth/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
+
+export function ProfileScreen() {
+    const { logout } = useAuth();
+    const { isDark, toggleTheme, colors } = useTheme(); // use colors from theme
+
+    const menuItems = [
+        { icon: User, label: 'Account Settings', color: '#3b82f6' },
+        { icon: Bell, label: 'Notifications', color: '#8b5cf6' },
+        { icon: Shield, label: 'Privacy & Security', color: '#10b981' },
+        { icon: HelpCircle, label: 'Help & Support', color: '#f59e0b' },
+    ];
+
+    return (
+        <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+            <View style={[styles.header, { backgroundColor: 'transparent', borderBottomColor: 'transparent' }]}>
+                <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
+            </View>
+
+            <ScrollView style={styles.content}>
+                {/* User Info Card */}
+                <View style={[styles.userCard, { backgroundColor: colors.card }]}>
+                    <View style={styles.avatar}>
+                        <User size={40} color="#ffffff" />
+                    </View>
+                    <Text style={[styles.userName, { color: colors.text }]}>Student User</Text>
+                    <Text style={[styles.userEmail, { color: isDark ? '#cbd5e1' : '#64748b' }]}>student@nu.edu.eg</Text>
+                </View>
+
+                {/* Menu Items */}
+                <View style={[styles.menuSection, { backgroundColor: colors.card }]}>
+                    {menuItems.map((item, index) => {
+                        const Icon = item.icon;
+                        return (
+                            <TouchableOpacity key={index} style={styles.menuItem}>
+                                <View style={[styles.iconContainer, { backgroundColor: `${item.color}15` }]}>
+                                    <Icon size={22} color={item.color} />
+                                </View>
+                                <Text style={[styles.menuLabel, { color: colors.text }]}>{item.label}</Text>
+                                <Text style={[styles.menuArrow, { color: isDark ? '#cbd5e1' : '#94a3b8' }]}>›</Text>
+                            </TouchableOpacity>
+                        );
+                    })}
+
+                    {/* Dark Mode Toggle */}
+                    <View style={styles.menuItem}>
+                        <View style={[styles.iconContainer, { backgroundColor: '#8b5cf615' }]}>
+                            <Moon size={22} color="#8b5cf6" />
+                        </View>
+                        <Text style={[styles.menuLabel, { color: colors.text }]}>Dark Mode</Text>
+                        <Switch
+                            value={isDark}
+                            onValueChange={toggleTheme}
+                            trackColor={{ false: '#e2e8f0', true: '#3b82f6' }}
+                            thumbColor={isDark ? '#ffffff' : '#f8fafc'}
+                        />
+                    </View>
+                </View>
+
+                {/* Logout Button */}
+                <TouchableOpacity
+                    style={[styles.logoutButton, { backgroundColor: colors.card, borderColor: '#fee2e2' }]}
+                    onPress={logout}
+                >
+                    <LogOut size={20} color={colors.danger} />
+                    <Text style={[styles.logoutText, { color: colors.danger }]}>Logout</Text>
+                </TouchableOpacity>
+
+                <Text style={[styles.version, { color: isDark ? '#94a3b8' : '#64748b' }]}>Version 1.0.0</Text>
+            </ScrollView>
+        </SafeAreaView>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+    header: {
+        padding: 16,
+        borderBottomWidth: 0,
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: 'bold',
+    },
+    content: {
+        flex: 1,
+    },
+    userCard: {
+        margin: 16,
+        padding: 24,
+        borderRadius: 16,
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 8,
+        elevation: 3,
+    },
+    avatar: {
+        width: 80,
+        height: 80,
+        borderRadius: 40,
+        backgroundColor: '#3b82f6',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginBottom: 12,
+    },
+    userName: {
+        fontSize: 20,
+        fontWeight: '700',
+        marginBottom: 4,
+    },
+    userEmail: {
+        fontSize: 14,
+    },
+    menuSection: {
+        marginHorizontal: 16,
+        borderRadius: 16,
+        overflow: 'hidden',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 8,
+        elevation: 3,
+    },
+    menuItem: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 16,
+        borderBottomWidth: 0,
+    },
+    iconContainer: {
+        width: 40,
+        height: 40,
+        borderRadius: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginRight: 12,
+    },
+    menuLabel: {
+        flex: 1,
+        fontSize: 16,
+        fontWeight: '500',
+    },
+    menuArrow: {
+        fontSize: 24,
+        fontWeight: '300',
+    },
+    logoutButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginHorizontal: 16,
+        marginTop: 24,
+        padding: 16,
+        borderRadius: 12,
+        borderWidth: 1,
+        gap: 8,
+    },
+    logoutText: {
+        fontSize: 16,
+        fontWeight: '600',
+    },
+    version: {
+        textAlign: 'center',
+        fontSize: 12,
+        marginTop: 24,
+        marginBottom: 32,
+    },
+});

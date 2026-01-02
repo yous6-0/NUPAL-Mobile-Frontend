@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+web-build/
+.jsc/
+.npm/
+
+# Native
+*.orig
+*.log
+.DS_Store
+.env
+
+# Android
+android/
+# iOS
+ios/
