@@ -3,9 +3,12 @@ import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LayoutDashboard, MessageSquare, Briefcase, User, BookOpen, TrendingUp, Award } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '../contexts/ThemeContext';
+
 
 export function HomeScreen() {
   const navigation = useNavigation();
+  const { isDark, colors } = useTheme();
 
   const quickActions = [
     { icon: LayoutDashboard, label: 'Dashboard', screen: 'Dashboard', color: '#3b82f6' },
@@ -21,27 +24,28 @@ export function HomeScreen() {
   ];
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.header}>
-        <Text style={styles.logo}>
-          <Text style={styles.logoNU}>NU</Text>
-          <Text style={styles.logoPal}>Pal</Text>
+      <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+    <View style={[styles.header, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+      <Text style={[styles.logo, { color: colors.text }]}>
+        <Text style={[styles.logoNU, { color: colors.primary }]}>NU</Text>
+        <Text style={[styles.logoPal, { color: colors.text }]}>Pal</Text>
+      </Text>
+      <TouchableOpacity onPress={() => (navigation as any).navigate('Profile')}>
+        <User size={24} color={colors.primary} />
+      </TouchableOpacity>
+    </View>
+
+    <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      {/* Hero Section */}
+      <View style={styles.hero}>
+        <Text style={[styles.heroTitle, { color: colors.text }]}>
+          Your Academic Journey, <Text style={[styles.heroHighlight, { color: colors.primary }]}>Simplified</Text>
         </Text>
-        <TouchableOpacity onPress={() => (navigation as any).navigate('Profile')}>
-          <User size={24} color="#3b82f6" />
-        </TouchableOpacity>
+        <Text style={[styles.heroSubtitle, { color: colors.text }]}>
+          AI-powered academic advising platform that helps you plan your courses, track your progress, and achieve your educational goals with confidence.
+        </Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Hero Section */}
-        <View style={styles.hero}>
-          <Text style={styles.heroTitle}>
-            Your Academic Journey, <Text style={styles.heroHighlight}>Simplified</Text>
-          </Text>
-          <Text style={styles.heroSubtitle}>
-            AI-powered academic advising platform that helps you plan your courses, track your progress, and achieve your educational goals with confidence.
-          </Text>
-        </View>
 
         {/* Quick Actions */}
         <View style={styles.section}>

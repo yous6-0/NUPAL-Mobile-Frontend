@@ -8,6 +8,7 @@ type User = {
 type AuthContextValue = {
   user: User | null;
   loading: boolean;
+  hasSeenWelcome: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 };
@@ -15,10 +16,12 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 const STORAGE_KEY = 'auth:user';
+const WELCOME_KEY = 'welcome:completed';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [hasSeenWelcome, setHasSeenWelcome] = useState(false);
 
   useEffect(() => {
     const restore = async () => {
@@ -27,6 +30,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (stored) {
           setUser(JSON.parse(stored));
         }
+
+        const welcomeCompleted = await AsyncStorage.getItem(WELCOME_KEY);
+        setHasSeenWelcome(welcomeCompleted === 'true');
       } catch (err) {
         console.warn('Failed to restore auth state', err);
       } finally {
@@ -57,10 +63,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       user,
       loading,
+      hasSeenWelcome,
       login,
       logout,
     }),
-    [user, loading],
+    [user, loading, hasSeenWelcome],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -73,9 +80,3 @@ export function useAuth() {
   }
   return ctx;
 }
-
-
-
-
-
-

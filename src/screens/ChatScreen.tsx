@@ -1,7 +1,9 @@
+import { Animated, Keyboard, Easing } from 'react-native';
 import React, { useState, useRef, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Menu, Plus, Send, Copy, Share2, RefreshCw, X } from 'lucide-react-native';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface Message {
   id: string;
@@ -18,6 +20,7 @@ interface ChatHistory {
 }
 
 export function ChatScreen() {
+  const { isDark, colors } = useTheme();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -84,9 +87,9 @@ export function ChatScreen() {
   ];
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
+      <View style={[styles.header, { backgroundColor: 'transparent', borderBottomColor: 'transparent' }]}>
         <View style={styles.headerLeft}>
           <TouchableOpacity
             style={styles.headerButton}
@@ -101,7 +104,9 @@ export function ChatScreen() {
             <Text style={styles.avatarText}>🤖</Text>
           </View>
           <View>
-            <Text style={styles.chatbotName}>NUPal Assistant</Text>
+            <Text style={[styles.chatbotName, { color: isDark ? '#ffffff' : colors.text }]}>
+              NUPal Assistant
+            </Text>
             <Text style={styles.chatbotStatus}>Online</Text>
           </View>
         </View>
@@ -118,8 +123,8 @@ export function ChatScreen() {
 
       <KeyboardAvoidingView
         style={styles.keyboardView}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={90}
+        behavior="padding"
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       >
         <ScrollView
           ref={scrollViewRef}
@@ -420,7 +425,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     padding: 16,
-    paddingBottom: 16,
+    paddingBottom: Platform.OS === 'ios' ? 16 : 16,
     borderTopWidth: 1,
     borderTopColor: '#e2e8f0',
     backgroundColor: '#ffffff',

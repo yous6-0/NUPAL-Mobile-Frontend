@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { User, Settings, LogOut, Bell, Shield, HelpCircle, Moon } from 'lucide-react-native';
+import { User, LogOut, Bell, Shield, HelpCircle, Moon } from 'lucide-react-native';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 export function ProfileScreen() {
     const { logout } = useAuth();
-    const { isDark, toggleTheme } = useTheme();
+    const { isDark, toggleTheme, colors } = useTheme(); // use colors from theme
 
     const menuItems = [
         { icon: User, label: 'Account Settings', color: '#3b82f6' },
@@ -17,23 +17,23 @@ export function ProfileScreen() {
     ];
 
     return (
-        <SafeAreaView style={styles.container} edges={['top']}>
-            <View style={styles.header}>
-                <Text style={styles.title}>Profile</Text>
+        <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
+            <View style={[styles.header, { backgroundColor: 'transparent', borderBottomColor: 'transparent' }]}>
+                <Text style={[styles.title, { color: colors.text }]}>Profile</Text>
             </View>
 
             <ScrollView style={styles.content}>
                 {/* User Info Card */}
-                <View style={styles.userCard}>
+                <View style={[styles.userCard, { backgroundColor: colors.card }]}>
                     <View style={styles.avatar}>
                         <User size={40} color="#ffffff" />
                     </View>
-                    <Text style={styles.userName}>Student User</Text>
-                    <Text style={styles.userEmail}>student@nu.edu.eg</Text>
+                    <Text style={[styles.userName, { color: colors.text }]}>Student User</Text>
+                    <Text style={[styles.userEmail, { color: isDark ? '#cbd5e1' : '#64748b' }]}>student@nu.edu.eg</Text>
                 </View>
 
                 {/* Menu Items */}
-                <View style={styles.menuSection}>
+                <View style={[styles.menuSection, { backgroundColor: colors.card }]}>
                     {menuItems.map((item, index) => {
                         const Icon = item.icon;
                         return (
@@ -41,8 +41,8 @@ export function ProfileScreen() {
                                 <View style={[styles.iconContainer, { backgroundColor: `${item.color}15` }]}>
                                     <Icon size={22} color={item.color} />
                                 </View>
-                                <Text style={styles.menuLabel}>{item.label}</Text>
-                                <Text style={styles.menuArrow}>›</Text>
+                                <Text style={[styles.menuLabel, { color: colors.text }]}>{item.label}</Text>
+                                <Text style={[styles.menuArrow, { color: isDark ? '#cbd5e1' : '#94a3b8' }]}>›</Text>
                             </TouchableOpacity>
                         );
                     })}
@@ -52,7 +52,7 @@ export function ProfileScreen() {
                         <View style={[styles.iconContainer, { backgroundColor: '#8b5cf615' }]}>
                             <Moon size={22} color="#8b5cf6" />
                         </View>
-                        <Text style={styles.menuLabel}>Dark Mode</Text>
+                        <Text style={[styles.menuLabel, { color: colors.text }]}>Dark Mode</Text>
                         <Switch
                             value={isDark}
                             onValueChange={toggleTheme}
@@ -63,12 +63,15 @@ export function ProfileScreen() {
                 </View>
 
                 {/* Logout Button */}
-                <TouchableOpacity style={styles.logoutButton} onPress={logout}>
-                    <LogOut size={20} color="#ef4444" />
-                    <Text style={styles.logoutText}>Logout</Text>
+                <TouchableOpacity
+                    style={[styles.logoutButton, { backgroundColor: colors.card, borderColor: '#fee2e2' }]}
+                    onPress={logout}
+                >
+                    <LogOut size={20} color={colors.danger} />
+                    <Text style={[styles.logoutText, { color: colors.danger }]}>Logout</Text>
                 </TouchableOpacity>
 
-                <Text style={styles.version}>Version 1.0.0</Text>
+                <Text style={[styles.version, { color: isDark ? '#94a3b8' : '#64748b' }]}>Version 1.0.0</Text>
             </ScrollView>
         </SafeAreaView>
     );
@@ -77,24 +80,19 @@ export function ProfileScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#f8fafc',
     },
     header: {
         padding: 16,
-        backgroundColor: '#ffffff',
-        borderBottomWidth: 1,
-        borderBottomColor: '#e2e8f0',
+        borderBottomWidth: 0,
     },
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#1e293b',
     },
     content: {
         flex: 1,
     },
     userCard: {
-        backgroundColor: '#ffffff',
         margin: 16,
         padding: 24,
         borderRadius: 16,
@@ -117,15 +115,12 @@ const styles = StyleSheet.create({
     userName: {
         fontSize: 20,
         fontWeight: '700',
-        color: '#1e293b',
         marginBottom: 4,
     },
     userEmail: {
         fontSize: 14,
-        color: '#64748b',
     },
     menuSection: {
-        backgroundColor: '#ffffff',
         marginHorizontal: 16,
         borderRadius: 16,
         overflow: 'hidden',
@@ -139,8 +134,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         padding: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: '#f1f5f9',
+        borderBottomWidth: 0,
     },
     iconContainer: {
         width: 40,
@@ -154,34 +148,28 @@ const styles = StyleSheet.create({
         flex: 1,
         fontSize: 16,
         fontWeight: '500',
-        color: '#1e293b',
     },
     menuArrow: {
         fontSize: 24,
-        color: '#cbd5e1',
         fontWeight: '300',
     },
     logoutButton: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#ffffff',
         marginHorizontal: 16,
         marginTop: 24,
         padding: 16,
         borderRadius: 12,
         borderWidth: 1,
-        borderColor: '#fee2e2',
         gap: 8,
     },
     logoutText: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#ef4444',
     },
     version: {
         textAlign: 'center',
-        color: '#94a3b8',
         fontSize: 12,
         marginTop: 24,
         marginBottom: 32,

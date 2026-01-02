@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, ImageBackground, TouchableOpacity, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { BlurView } from 'expo-blur';
+
 
 const { width, height } = Dimensions.get('window');
 
@@ -14,11 +16,11 @@ export function LandingScreen() {
 
   return (
     <ImageBackground
-      source={require('../../assets/university-building.jpg')}
+      source={require('../../assets/NUV04282.jpg')}
       style={styles.background}
       resizeMode="cover"
     >
-      <View style={styles.overlay}>
+      <BlurView intensity={7} style={styles.overlay}>
         <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
           {/* Logo */}
           <View style={styles.logoContainer}>
@@ -45,7 +47,7 @@ export function LandingScreen() {
             </TouchableOpacity>
           </View>
         </SafeAreaView>
-      </View>
+      </BlurView>
     </ImageBackground>
   );
 }
@@ -58,7 +60,7 @@ const styles = StyleSheet.create({
   },
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.88)',
+    backgroundColor: 'rgba(255, 255, 255, 0.5)',
   },
   container: {
     flex: 1,
