@@ -1,0 +1,108 @@
+{
+  "block_id": "CS-JR-5B",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "JR",
+  "courses": [
+    {
+      "course_name": "Project Management",
+      "section": "03B",
+      "type": "T",
+      "instructor": "Asmaa Sayed",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Data Analysis",
+      "section": "04B",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Sunday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 265"
+    },
+    {
+      "course_name": "Linear Algebra",
+      "section": "02",
+      "type": "L",
+      "instructor": "Waleed Adel",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 232"
+    },
+    {
+      "course_name": "Introduction to Computer Architecture",
+      "section": "04",
+      "type": "L",
+      "instructor": "Salim Hegazy",
+      "day": "Wednesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 301"
+    },
+    {
+      "course_name": "Software Engineering",
+      "section": "04",
+      "type": "L",
+      "instructor": "Ayman Mohamed",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Linear Algebra",
+      "section": "02B",
+      "type": "T",
+      "instructor": "Tasneem Abdelkareem",
+      "day": "Wednesday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 359"
+    },
+    {
+      "course_name": "Data Analysis",
+      "section": "04",
+      "type": "L",
+      "instructor": "",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 145_undefined_default"
+    },
+    {
+      "course_name": "Software Engineering",
+      "section": "04B",
+      "type": "L",
+      "instructor": "Monier Lawande",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 264"
+    },
+    {
+      "course_name": "Introduction to Computer Architecture",
+      "section": "04B",
+      "type": "L",
+      "instructor": "Wael Badawy",
+      "day": "Thursday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 264"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "03",
+      "type": "L",
+      "instructor": "Ahmed Taha",
+      "day": "Saturday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 138"
+    }
+  ]
+}

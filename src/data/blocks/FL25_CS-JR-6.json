@@ -1,0 +1,148 @@
+{
+  "block_id": "CS-JR-6",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "JR",
+  "courses": [
+    {
+      "course_name": "Data Analysis",
+      "section": "05A",
+      "type": "L",
+      "instructor": "Marwa Aldeeb",
+      "day": "Sunday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 052"
+    },
+    {
+      "course_name": "Logic Design",
+      "section": "01",
+      "type": "L",
+      "instructor": "Mai Mabrouk",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 359"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03B",
+      "type": "L",
+      "instructor": "Shahd Ayati",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "13:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Linear Algebra",
+      "section": "04B",
+      "type": "T",
+      "instructor": "Ghada Zain Eldin",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 9"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "04B",
+      "type": "T",
+      "instructor": "Asmaa Sayed",
+      "day": "Sunday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "02",
+      "type": "L",
+      "instructor": "Ethar Abdelsalam",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 331"
+    },
+    {
+      "course_name": "Linear Algebra",
+      "section": "04",
+      "type": "L",
+      "instructor": "Waleed Adel",
+      "day": "Monday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 145"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03",
+      "type": "L",
+      "instructor": "Walid Abdelhamid",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 150"
+    },
+    {
+      "course_name": "Logic Design",
+      "section": "01A",
+      "type": "T",
+      "instructor": "Ahmed Saber",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 350-A"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "02B",
+      "type": "T",
+      "instructor": "",
+      "day": "Tuesday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 350-B_undefined_default"
+    },
+    {
+      "course_name": "Logic Design",
+      "section": "01A1",
+      "type": "L",
+      "instructor": "Ahmed Saber",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03A",
+      "type": "T",
+      "instructor": "Haneen Mohamed",
+      "day": "Thursday",
+      "start_time": "9:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "04",
+      "type": "L",
+      "instructor": "Mohamed Abdelfattah",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 306"
+    },
+    {
+      "course_name": "Data Analysis",
+      "section": "05",
+      "type": "L",
+      "instructor": "",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 145_undefined_default"
+    }
+  ]
+}

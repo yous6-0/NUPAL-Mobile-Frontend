@@ -1,22 +1,18 @@
 import { Animated, Keyboard, Easing } from 'react-native';
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, Modal } from 'react-native';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, Modal, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Menu, Plus, Send, Copy, Share2, RefreshCw, X } from 'lucide-react-native';
+import { Menu, Plus, Send, Copy, Share2, RefreshCw, X, Trash2, Pin, Edit2 } from 'lucide-react-native';
 import { useTheme } from '../contexts/ThemeContext';
+import { chatApi } from '../services/api/chatApi';
+import { ChatConversation, ChatMessage } from '../services/api/types/chat.types';
 
 interface Message {
   id: string;
   text: string;
   isUser: boolean;
   timestamp: Date;
-}
-
-interface ChatHistory {
-  id: string;
-  title: string;
-  lastMessage: string;
-  timestamp: Date;
+  kind?: 'rag' | 'rl' | 'unknown' | 'mixed';
 }
 
 export function ChatScreen() {
@@ -24,11 +20,12 @@ export function ChatScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [conversationId, setConversationId] = useState<string | undefined>(undefined);
+  const [loading, setLoading] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
-  const [chatHistory] = useState<ChatHistory[]>([
-    { id: '1', title: 'Course Planning Help', lastMessage: 'Can you help me plan my courses?', timestamp: new Date(Date.now() - 86400000) },
-    { id: '2', title: 'GPA Calculation', lastMessage: 'How is my GPA calculated?', timestamp: new Date(Date.now() - 172800000) },
-  ]);
+  const [conversations, setConversations] = useState<ChatConversation[]>([]);
+  const [loadingConversations, setLoadingConversations] = useState(false);
+  const [loadingMessages, setLoadingMessages] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
 
   useEffect(() => {
@@ -37,35 +34,173 @@ export function ChatScreen() {
     }
   }, [messages]);
 
-  const handleSend = () => {
-    if (inputText.trim()) {
-      const newMessage: Message = {
-        id: Date.now().toString(),
-        text: inputText.trim(),
-        isUser: true,
-        timestamp: new Date(),
-      };
-      setMessages([...messages, newMessage]);
-      setInputText('');
+  // Fetch conversations on mount
+  useEffect(() => {
+    fetchConversations();
+  }, []);
 
-      // Simulate bot typing and response
-      setIsTyping(true);
-      setTimeout(() => {
+  // Refresh conversations when menu opens
+  useEffect(() => {
+    if (showMenu) {
+      fetchConversations();
+    }
+  }, [showMenu]);
+
+  const fetchConversations = async () => {
+    setLoadingConversations(true);
+    try {
+      const convos = await chatApi.getConversations();
+      setConversations(convos);
+    } catch (error) {
+      console.error('Error fetching conversations:', error);
+      setConversations([]);
+    } finally {
+      setLoadingConversations(false);
+    }
+  };
+
+  const loadConversation = async (convId: string) => {
+    setLoadingMessages(true);
+    setConversationId(convId);
+    setShowMenu(false);
+
+    try {
+      const msgs = await chatApi.getMessages(convId);
+      // Convert API messages to local Message format
+      const formattedMessages: Message[] = msgs.map((msg: ChatMessage) => ({
+        id: msg.id,
+        text: msg.content,
+        isUser: msg.role === 'user',
+        timestamp: msg.created_at ? new Date(msg.created_at) : new Date(),
+      }));
+      setMessages(formattedMessages);
+    } catch (error) {
+      console.error('Error loading conversation:', error);
+      Alert.alert('Error', 'Failed to load conversation');
+    } finally {
+      setLoadingMessages(false);
+    }
+  };
+
+  const deleteConversation = async (convId: string) => {
+    try {
+      await chatApi.deleteConversation(convId);
+      setConversations(prev => prev.filter(c => c.id !== convId));
+
+      // If deleted conversation is current, reset
+      if (conversationId === convId) {
+        setMessages([]);
+        setConversationId(undefined);
+      }
+    } catch (error) {
+      console.error('Error deleting conversation:', error);
+      Alert.alert('Error', 'Failed to delete conversation');
+    }
+  };
+
+  const togglePinConversation = async (convId: string, isPinned: boolean) => {
+    try {
+      await chatApi.togglePinConversation(convId, !isPinned);
+      await fetchConversations(); // Refresh list
+    } catch (error) {
+      console.error('Error pinning conversation:', error);
+      Alert.alert('Error', 'Failed to pin conversation');
+    }
+  };
+
+  const renameConversation = async (convId: string, currentTitle: string) => {
+    if (Platform.OS === 'android') {
+      Alert.alert('Not supported', 'Renaming conversations is only supported on iOS in this version.');
+      return;
+    }
+
+    Alert.prompt(
+      'Rename Conversation',
+      'Enter new title:',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Save',
+          onPress: async (newTitle: string | undefined) => {
+            if (newTitle && newTitle.trim()) {
+              try {
+                await chatApi.renameConversation(convId, newTitle.trim());
+                await fetchConversations(); // Refresh list
+              } catch (error) {
+                console.error('Error renaming conversation:', error);
+                Alert.alert('Error', 'Failed to rename conversation');
+              }
+            }
+          }
+        }
+      ],
+      'plain-text',
+      currentTitle
+    );
+  };
+
+  const handleSend = async () => {
+    if (!inputText.trim() || loading) return;
+
+    const userMessageText = inputText.trim();
+    setInputText('');
+    setLoading(true);
+
+    // Add user message to UI immediately
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      text: userMessageText,
+      isUser: true,
+      timestamp: new Date(),
+    };
+    setMessages(prev => [...prev, userMessage]);
+
+    // Show typing indicator
+    setIsTyping(true);
+
+    try {
+      // Call the real backend API
+      const response = await chatApi.sendMessage(
+        userMessageText,
+        conversationId
+      );
+
+      // Store conversation ID for future messages
+      setConversationId(response.conversation_id);
+
+      // Add bot replies (backend can return multiple)
+      response.replies.forEach((reply, index) => {
         const botMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          text: "Thank you for your message! I'm here to help with your academic planning. Could you provide more details about what you need assistance with?",
+          id: `${Date.now()}-${index}`,
+          text: reply.content,
           isUser: false,
           timestamp: new Date(),
+          kind: reply.kind as 'rag' | 'rl' | 'unknown' | 'mixed',
         };
         setMessages(prev => [...prev, botMessage]);
-        setIsTyping(false);
-      }, 1500);
+      });
+    } catch (error: any) {
+      console.error('Chat error:', error);
+      
+      // Add an offline fallback message instead of just an alert
+      const errorMessage: Message = {
+        id: `error-${Date.now()}`,
+        text: 'Sorry, I cannot connect to the backend server right now. The AI assistant is currently offline.',
+        isUser: false,
+        timestamp: new Date(),
+        kind: 'unknown',
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsTyping(false);
+      setLoading(false);
     }
   };
 
   const handleNewChat = () => {
     setMessages([]);
     setInputText('');
+    setConversationId(undefined);
     setShowMenu(false);
   };
 
@@ -79,12 +214,6 @@ export function ChatScreen() {
     console.log('Regenerating response...');
   };
 
-  const suggestedPrompts = [
-    'Help me plan my courses',
-    'Calculate my GPA',
-    'Career guidance',
-    'Study tips',
-  ];
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
@@ -132,23 +261,16 @@ export function ChatScreen() {
           contentContainerStyle={styles.messagesContent}
           showsVerticalScrollIndicator={false}
         >
-          {messages.length === 0 ? (
+          {loadingMessages ? (
+            <View style={styles.emptyState}>
+              <ActivityIndicator size="large" color="#3b82f6" />
+              <Text style={[styles.loadingText, { marginTop: 16 }]}>Loading messages...</Text>
+            </View>
+          ) : messages.length === 0 ? (
             <View style={styles.emptyState}>
               <Text style={styles.emptyEmoji}>💬</Text>
               <Text style={styles.emptyTitle}>Hi! I'm your AI assistant.</Text>
               <Text style={styles.emptySubtitle}>Ask me anything or start a conversation.</Text>
-
-              <View style={styles.suggestedPrompts}>
-                {suggestedPrompts.map((prompt, index) => (
-                  <TouchableOpacity
-                    key={index}
-                    style={styles.promptButton}
-                    onPress={() => setInputText(prompt)}
-                  >
-                    <Text style={styles.promptText}>{prompt}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
             </View>
           ) : (
             <>
@@ -246,22 +368,79 @@ export function ChatScreen() {
             </TouchableOpacity>
 
             <View style={styles.historySection}>
-              <Text style={styles.historySectionTitle}>History</Text>
-              <ScrollView style={styles.historyList}>
-                {chatHistory.map((chat) => (
-                  <TouchableOpacity
-                    key={chat.id}
-                    style={styles.historyItem}
-                    onPress={() => setShowMenu(false)}
-                  >
-                    <Text style={styles.historyTitle}>{chat.title}</Text>
-                    <Text style={styles.historyMessage} numberOfLines={1}>{chat.lastMessage}</Text>
-                    <Text style={styles.historyTime}>
-                      {chat.timestamp.toLocaleDateString()}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
+              <Text style={styles.historySectionTitle}>Conversations</Text>
+              {loadingConversations ? (
+                <View style={styles.loadingContainer}>
+                  <ActivityIndicator size="small" color="#3b82f6" />
+                  <Text style={styles.loadingText}>Loading...</Text>
+                </View>
+              ) : conversations.length === 0 ? (
+                <View style={styles.emptyHistoryContainer}>
+                  <Text style={styles.emptyHistoryText}>No conversations yet</Text>
+                </View>
+              ) : (
+                <ScrollView style={styles.historyList}>
+                  {conversations.map((conversation: ChatConversation) => (
+                    <View
+                      key={conversation.id}
+                      style={[
+                        styles.historyItem,
+                        conversationId === conversation.id && styles.historyItemActive
+                      ]}
+                    >
+                      <TouchableOpacity
+                        style={styles.historyItemContent}
+                        onPress={() => loadConversation(conversation.id)}
+                      >
+                        <Text style={styles.historyTitle}>{conversation.title}</Text>
+                        <Text style={styles.historyTime}>
+                          {new Date(conversation.updated_at).toLocaleDateString()}
+                        </Text>
+                      </TouchableOpacity>
+
+                      <View style={styles.historyActions}>
+                        <TouchableOpacity
+                          style={styles.historyActionButton}
+                          onPress={() => togglePinConversation(conversation.id, conversation.is_pinned || false)}
+                        >
+                          <Pin
+                            size={16}
+                            color={conversation.is_pinned ? '#3b82f6' : '#94a3b8'}
+                            fill={conversation.is_pinned ? '#3b82f6' : 'none'}
+                          />
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={styles.historyActionButton}
+                          onPress={() => renameConversation(conversation.id, conversation.title)}
+                        >
+                          <Edit2 size={16} color="#94a3b8" />
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={styles.historyActionButton}
+                          onPress={() => {
+                            Alert.alert(
+                              'Delete Conversation',
+                              'Are you sure?',
+                              [
+                                { text: 'Cancel', style: 'cancel' },
+                                {
+                                  text: 'Delete',
+                                  style: 'destructive',
+                                  onPress: () => deleteConversation(conversation.id)
+                                }
+                              ]
+                            );
+                          }}
+                        >
+                          <Trash2 size={16} color="#ef4444" />
+                        </TouchableOpacity>
+                      </View>
+                    </View>
+                  ))}
+                </ScrollView>
+              )}
             </View>
           </View>
         </TouchableOpacity>
@@ -355,23 +534,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#64748b',
     marginBottom: 24,
-  },
-  suggestedPrompts: {
-    width: '100%',
-    gap: 8,
-  },
-  promptButton: {
-    backgroundColor: '#ffffff',
-    padding: 14,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#e2e8f0',
-  },
-  promptText: {
-    fontSize: 14,
-    color: '#3b82f6',
-    fontWeight: '500',
-    textAlign: 'center',
   },
   messageBubble: {
     maxWidth: '75%',
@@ -522,5 +684,41 @@ const styles = StyleSheet.create({
   historyTime: {
     fontSize: 10,
     color: '#94a3b8',
+  },
+  loadingContainer: {
+    padding: 24,
+    alignItems: 'center',
+    gap: 12,
+  },
+  loadingText: {
+    fontSize: 14,
+    color: '#64748b',
+  },
+  emptyHistoryContainer: {
+    padding: 40,
+    alignItems: 'center',
+  },
+  emptyHistoryText: {
+    fontSize: 14,
+    color: '#64748b',
+  },
+  historyItemActive: {
+    backgroundColor: '#eff6ff',
+    borderLeftWidth: 3,
+    borderLeftColor: '#3b82f6',
+  },
+  historyItemContent: {
+    flex: 1,
+  },
+  historyActions: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#e2e8f0',
+  },
+  historyActionButton: {
+    padding: 4,
   },
 });

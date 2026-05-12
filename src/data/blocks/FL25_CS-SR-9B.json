@@ -1,0 +1,48 @@
+{
+  "block_id": "CS-SR-9B",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Compiler Design",
+      "section": "03",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 301"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "03",
+      "type": "L",
+      "instructor": "Islam Abdelhaleem",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 138"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "03B",
+      "type": "L",
+      "instructor": "Yousef Abdelwahab, Amira Mahmoud",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 145"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "03B",
+      "type": "L",
+      "instructor": "Malak Abdelsattar",
+      "day": "Thursday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - F37"
+    }
+  ]
+}

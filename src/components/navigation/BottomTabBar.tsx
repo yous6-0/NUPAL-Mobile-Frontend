@@ -1,9 +1,4 @@
 import React from 'react';
-<<<<<<< HEAD
-import { View, Text, TouchableOpacity, StyleSheet, Keyboard, Platform } from 'react-native';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { LayoutDashboard, MessageSquare, Briefcase, Calendar } from 'lucide-react-native';
-=======
 import {
   View,
   Text,
@@ -18,25 +13,36 @@ import {
   MessageSquare,
   Briefcase,
   Calendar,
+  CalendarDays,
+  Shield,
+  Users,
+  Brain,
+  BookOpen,
+  Layers,
 } from 'lucide-react-native';
->>>>>>> feature/welcome-flow
 
 const icons = {
   Dashboard: LayoutDashboard,
   Chat: MessageSquare,
   CourtReservation: Calendar,
   CareerHub: Briefcase,
+  Scheduling: CalendarDays,
+  Admin: Shield,
+  Overview: Shield,
+  Students: Users,
+  RLEngine: Brain,
+  Courses: BookOpen,
+  Blocks: Layers,
 };
 
-<<<<<<< HEAD
-export function BottomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
-=======
+// Hide CourtReservation tab (Chat is now visible but not integrated with backend)
+const hiddenTabs = ['CourtReservation'];
+
 export function BottomTabBar({
   state,
   descriptors,
   navigation,
 }: BottomTabBarProps) {
->>>>>>> feature/welcome-flow
   const [visible, setVisible] = React.useState(true);
 
   React.useEffect(() => {
@@ -60,118 +66,69 @@ export function BottomTabBar({
   }
 
   return (
-<<<<<<< HEAD
-    <View style={styles.container}>
-      {state.routes.map((route, index) => {
-        const { options } = descriptors[route.key];
-        const label = options.tabBarLabel || route.name;
-        const isFocused = state.index === index;
-
-        const Icon = icons[route.name as keyof typeof icons];
-
-        const onPress = () => {
-          const event = navigation.emit({
-            type: 'tabPress',
-            target: route.key,
-            canPreventDefault: true,
-          });
-
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
-          }
-        };
-
-        return (
-          <TouchableOpacity
-            key={route.key}
-            accessibilityRole="button"
-            accessibilityState={isFocused ? { selected: true } : { selected: false }}
-            accessibilityLabel={options.tabBarAccessibilityLabel || String(label)}
-            onPress={onPress}
-            style={styles.tab}
-          >
-            {Icon && (
-              <Icon
-                size={24}
-                color={isFocused ? '#3b82f6' : '#64748b'}
-                strokeWidth={isFocused ? 2.5 : 2}
-              />
-            )}
-            <View style={{ height: 4 }} />
-            <Text
-              style={[
-                styles.label,
-                isFocused && styles.labelFocused,
-              ]}
-            >
-              {String(label)}
-            </Text>
-          </TouchableOpacity>
-        );
-      })}
-=======
     <View style={styles.wrapper}>
       <View style={styles.container}>
-        {state.routes.map((route, index) => {
-          const { options } = descriptors[route.key];
-          const label = options.tabBarLabel || route.name;
-          const isFocused = state.index === index;
+        {state.routes
+          .filter((route) => !hiddenTabs.includes(route.name))
+          .map((route, index) => {
+            const { options } = descriptors[route.key];
+            const label = options.tabBarLabel || route.name;
+            // Adjust isFocused calculation since we're filtering routes
+            const originalIndex = state.routes.findIndex((r) => r.key === route.key);
+            const isFocused = state.index === originalIndex;
 
-          const Icon = icons[route.name as keyof typeof icons];
+            const Icon = icons[route.name as keyof typeof icons];
 
-          const onPress = () => {
-            const event = navigation.emit({
-              type: 'tabPress',
-              target: route.key,
-              canPreventDefault: true,
-            });
+            const onPress = () => {
+              const event = navigation.emit({
+                type: 'tabPress',
+                target: route.key,
+                canPreventDefault: true,
+              });
 
-            if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name);
-            }
-          };
-
-          return (
-            <TouchableOpacity
-              key={route.key}
-              accessibilityRole="button"
-              accessibilityState={
-                isFocused ? { selected: true } : { selected: false }
+              if (!isFocused && !event.defaultPrevented) {
+                navigation.navigate(route.name);
               }
-              accessibilityLabel={
-                options.tabBarAccessibilityLabel || String(label)
-              }
-              onPress={onPress}
-              style={styles.tab}
-            >
-              {Icon && (
-                <Icon
-                  size={24}
-                  color={isFocused ? '#3b82f6' : '#64748b'}
-                  strokeWidth={isFocused ? 2.5 : 2}
-                />
-              )}
-              <View style={{ height: 4 }} />
-              <Text
-                style={[
-                  styles.label,
-                  isFocused && styles.labelFocused,
-                ]}
+            };
+
+            return (
+              <TouchableOpacity
+                key={route.key}
+                accessibilityRole="button"
+                accessibilityState={
+                  isFocused ? { selected: true } : { selected: false }
+                }
+                accessibilityLabel={
+                  options.tabBarAccessibilityLabel || String(label)
+                }
+                onPress={onPress}
+                style={styles.tab}
               >
-                {String(label)}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
+                {Icon && (
+                  <Icon
+                    size={24}
+                    color={isFocused ? '#3b82f6' : '#64748b'}
+                    strokeWidth={isFocused ? 2.5 : 2}
+                  />
+                )}
+                <View style={{ height: 4 }} />
+                <Text
+                  style={[
+                    styles.label,
+                    isFocused && styles.labelFocused,
+                  ]}
+                >
+                  {String(label)}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
       </View>
->>>>>>> feature/welcome-flow
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-<<<<<<< HEAD
-=======
   // Fills the space UNDER the tab bar
   wrapper: {
     backgroundColor: '#ffffff',
@@ -179,7 +136,6 @@ const styles = StyleSheet.create({
   },
 
   // Actual tab bar
->>>>>>> feature/welcome-flow
   container: {
     flexDirection: 'row',
     height: 70,
@@ -193,36 +149,22 @@ const styles = StyleSheet.create({
     elevation: 5,
     paddingBottom: 8,
   },
-<<<<<<< HEAD
-=======
 
->>>>>>> feature/welcome-flow
   tab: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingTop: 8,
   },
-<<<<<<< HEAD
-=======
 
->>>>>>> feature/welcome-flow
   label: {
     fontSize: 11,
     color: '#64748b',
     fontWeight: '500',
   },
-<<<<<<< HEAD
-=======
 
->>>>>>> feature/welcome-flow
   labelFocused: {
     color: '#3b82f6',
     fontWeight: '600',
   },
 });
-<<<<<<< HEAD
-
-
-=======
->>>>>>> feature/welcome-flow

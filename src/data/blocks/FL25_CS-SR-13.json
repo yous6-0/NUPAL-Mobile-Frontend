@@ -1,0 +1,48 @@
+{
+  "block_id": "CS-SR-13",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02B",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 2 - F37"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "06",
+      "type": "L",
+      "instructor": "Mohamed Kasem",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 155"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fawzy",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 159"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "06B",
+      "type": "T",
+      "instructor": "Reem Ali",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 364"
+    }
+  ]
+}

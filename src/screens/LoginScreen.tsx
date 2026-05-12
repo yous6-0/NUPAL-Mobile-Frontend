@@ -25,10 +25,6 @@ export function LoginScreen() {
     }
   };
 
-  const handleForgotPassword = () => {
-    // Placeholder for forgot password logic
-    console.log('Forgot Password pressed');
-  };
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
@@ -42,7 +38,7 @@ export function LoginScreen() {
             <View style={styles.logoContainer}>
               <Text style={styles.logoText}>
                 <Text style={styles.logoNU}>NU</Text>
-                <Text style={styles.logoPal}>PAL</Text>
+                <Text style={styles.logoPal}>Pal</Text>
               </Text>
             </View>
           </View>
@@ -91,9 +87,6 @@ export function LoginScreen() {
               )}
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={handleForgotPassword} style={styles.forgotPassword}>
-              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
-            </TouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -186,13 +179,5 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontSize: 16,
     fontWeight: '600',
-  },
-  forgotPassword: {
-    alignItems: 'center',
-    marginTop: 24,
-  },
-  forgotPasswordText: {
-    color: '#64748b',
-    fontSize: 14,
   },
 });

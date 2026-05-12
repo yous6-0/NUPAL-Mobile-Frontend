@@ -1,0 +1,168 @@
+{
+  "block_id": "CS-SR-1",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Calculus III",
+      "section": "05B",
+      "type": "T",
+      "instructor": "Reem Ali",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 364"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "06A",
+      "type": "T",
+      "instructor": "Ganat Mohamed",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 132"
+    },
+    {
+      "course_name": "Database Systems",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ahmed Qandil",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Machine Intelligence",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Monday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 331"
+    },
+    {
+      "course_name": "Theory of Computing",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Noura Kassem",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 264"
+    },
+    {
+      "course_name": "Database Systems",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Ahmad Muhammad",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 145"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sahar Fawzy",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Introduction to Big Data",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ebrahim Abdelbaky",
+      "day": "Wednesday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 2 - F37"
+    },
+    {
+      "course_name": "Data Mining and Analytics",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Ebrahim Abdelbaky",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Data Mining and Analytics",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ebrahim Abdelbaky",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 104"
+    },
+    {
+      "course_name": "Theory of Computing",
+      "section": "01",
+      "type": "L",
+      "instructor": "Heba Elnemr",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 306"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "05",
+      "type": "L",
+      "instructor": "Mohamed Kasem",
+      "day": "Thursday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 9"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "06",
+      "type": "L",
+      "instructor": "Mohamed Abdelfattah",
+      "day": "Thursday",
+      "start_time": "",
+      "end_time": "",
+      "room": "University Building 1 - 304"
+    },
+    {
+      "course_name": "Introduction to Big Data",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Monier Lawande",
+      "day": "Thursday",
+      "start_time": "",
+      "end_time": "",
+      "room": "University Building 1 - 306"
+    },
+    {
+      "course_name": "Machine Intelligence",
+      "section": "01B",
+      "type": "L",
+      "instructor": "AlAmir Younis",
+      "day": "Saturday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 148"
+    }
+  ]
+}

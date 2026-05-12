@@ -1,0 +1,138 @@
+{
+  "block_id": "CS-SR-4",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Linear Algebra",
+      "section": "04A",
+      "type": "T",
+      "instructor": "Ghada Zain Eldin",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 9"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "06B",
+      "type": "T",
+      "instructor": "Ganat Mohamed",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 132"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "06",
+      "type": "L",
+      "instructor": "Mohamed Kasem",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 155"
+    },
+    {
+      "course_name": "Linear Algebra",
+      "section": "04",
+      "type": "L",
+      "instructor": "Waleed Adel",
+      "day": "Monday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 145"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Monday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 301"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03A",
+      "type": "L",
+      "instructor": "Shahd Ayati",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "9:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03",
+      "type": "L",
+      "instructor": "Walid Abdelhamid",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 150"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fawzy",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 159"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03B",
+      "type": "T",
+      "instructor": "Haneen Mohamed",
+      "day": "Wednesday",
+      "start_time": "16:30",
+      "end_time": "17:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "06A",
+      "type": "T",
+      "instructor": "Reem Ali",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 364"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "06",
+      "type": "L",
+      "instructor": "Mohamed Abdelfattah",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 306"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Thursday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 350-A"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Noura Kassem, Amira Mahmoud",
+      "day": "Saturday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 2 - G18"
+    }
+  ]
+}

@@ -1,13 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Animated,
-  Easing,
-  Modal,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -15,75 +13,69 @@ import {
   BookOpen,
   TrendingUp,
   Award,
-  Calendar,
-  Clock,
-  ArrowLeft,
 } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../contexts/ThemeContext';
+import { useAuth } from '../auth/AuthContext';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Brain } from 'lucide-react-native';
+import { TracksWidget } from '../components/Dashboard/TracksWidget';
+import { AcademicPlanWidget } from '../components/Dashboard/AcademicPlanWidget';
+import { PersonalMapCard } from '../components/Dashboard/PersonalMapCard';
+import { GPAProgressChart } from '../components/GPAProgressChart';
+import { ClipboardList, ChevronRight } from 'lucide-react-native';
 
 
 export function DashboardScreen() {
   const { colors } = useTheme();
-  const [showSchedule, setShowSchedule] = useState(false);
-  const animationValue = useRef(new Animated.Value(0)).current;
+  const { user, refreshStudentData } = useAuth();
+  const [loading, setLoading] = useState(true);
 
   type DashboardScreenNavigationProp = NativeStackNavigationProp<
-  RootStackParamList,
-  'Main' //main screen
->;
+    RootStackParamList,
+    'Main' //main screen
+  >;
 
   const navigation = useNavigation<DashboardScreenNavigationProp>();
 
-
-
-  const today = new Date();
-  const dayName = today.toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-  });
-
-  const courses = [
-    { id: '1', title: 'Math 101', description: 'Algebra and Calculus', time: '9:00 AM' },
-    { id: '2', title: 'History 201', description: 'World History Overview', time: '11:00 AM' },
-    { id: '3', title: 'Physics 301', description: 'Mechanics and Thermodynamics', time: '2:00 PM' },
-  ];
-
+  // Fetch student data on mount
   useEffect(() => {
-    Animated.timing(animationValue, {
-      toValue: showSchedule ? 1 : 0,
-      duration: 300,
-      easing: Easing.ease,
-      useNativeDriver: true,
-    }).start();
-  }, [showSchedule]);
+    const loadData = async () => {
+      if (user?.id) {
+        setLoading(true);
+        try {
+          await refreshStudentData();
+        } catch (error) {
+          console.error('Failed to load student data:', error);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setLoading(false);
+      }
+    };
+    loadData();
+  }, [user?.id]);
 
-  const cardData = [
-    {
-      title: 'General Track',
-      description: 'Comprehensive CS foundations including algorithms, networks, and theory.',
-      buttonText: 'Explore Full Roadmap',
-    },
-    {
-      title: 'Media Informatics',
-      description: 'Focus on 3D graphics, computer vision, and interactive multimedia systems.',
-      buttonText: 'Explore Full Roadmap',
-    },
-    {
-      title: 'Big Data',
-      description: 'Specialize in data mining, parallel computing, and intelligent systems.',
-      buttonText: 'Explore Full Roadmap',
-    },
-  ];
+  // Calculate stats from student data
+  const studentData = user?.studentData;
+  const totalCourses = studentData?.Education?.Semesters?.reduce(
+    (sum, semester) => sum + (semester.Courses?.length || 0),
+    0
+  ) || 0;
+
+  const latestSemester = studentData?.Education?.Semesters?.[studentData.Education.Semesters.length - 1];
+  const currentGPA = latestSemester?.CumulativeGpa || 0;
+  const latestSemesterGPA = latestSemester?.SemesterGpa || 0;
+  const progressPercentage = studentData?.Education?.NumSemesters
+    ? Math.round((studentData.Education.NumSemesters / 8) * 100) // Assuming 8 semesters total
+    : 0;
+
 
   const stats = [
-    { icon: BookOpen, label: 'Courses', value: '12', color: '#3b82f6' },
-    { icon: TrendingUp, label: 'Progress', value: '78%', color: '#10b981' },
-    { icon: Award, label: 'GPA', value: '3.8', color: '#f59e0b' },
+    { icon: Award, label: 'Overall GPA', value: currentGPA.toFixed(2), color: '#10b981' },
+    { icon: TrendingUp, label: 'Latest Semester', value: latestSemesterGPA.toFixed(2), color: '#3b82f6' },
+    { icon: BookOpen, label: 'Total Courses', value: totalCourses.toString(), color: '#f59e0b' },
   ];
 
   return (
@@ -95,147 +87,76 @@ export function DashboardScreen() {
           <Text style={[styles.logoPal, { color: colors.text }]}>Pal</Text>
         </Text>
 
-        <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
-          <User size={24} color={colors.primary} />
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Profile')}
+          style={[styles.profileButton, { backgroundColor: colors.primary + '20' }]}
+        >
+          <Text style={[styles.profileInitial, { color: colors.primary }]}>
+            {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
+          </Text>
         </TouchableOpacity>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Welcome */}
-        <View style={[styles.welcomeCard, { backgroundColor: colors.card }]}>
-          <Text style={[styles.welcomeTitle, { color: colors.text }]}>Welcome Back! 👋</Text>
-          <Text style={[styles.welcomeText, { color: colors.text }]}>
-            Ready to continue your academic journey?
-          </Text>
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
-
-        {/* Stats */}
-        <View style={styles.statsGrid}>
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <View key={index} style={[styles.statCard, { backgroundColor: colors.card }]}>
-                <View style={[styles.statIcon, { backgroundColor: `${stat.color}15` }]}>
-                  <Icon size={24} color={stat.color} />
-                </View>
-                <Text style={[styles.statValue, { color: colors.text }]}>{stat.value}</Text>
-                <Text style={[styles.statLabel, { color: colors.text }]}>{stat.label}</Text>
-              </View>
-            );
-          })}
-        </View>
-
-        {/* Cards */}
-        <View style={styles.cardsSection}>
-          {cardData.map((card, index) => (
-            <View key={index} style={[styles.card, { backgroundColor: colors.card }]}>
-              <Text style={[styles.cardTitle, { color: colors.text }]}>{card.title}</Text>
-              <Text style={[styles.cardDescription, { color: colors.text }]}>
-                {card.description}
-              </Text>
-              <TouchableOpacity style={styles.cardButton}>
-                <Text style={styles.cardButtonText}>{card.buttonText}</Text>
-              </TouchableOpacity>
-            </View>
-          ))}
-        </View>
-
-        {/* Quick Actions */}
-        <View style={styles.section}>
-          <Text style={[styles.actionText, { color: colors.text, fontSize: 18 }]}>
-            Quick Action
-          </Text>
-
-          <TouchableOpacity
-            style={[styles.actionCard, { backgroundColor: colors.card }]}
-            onPress={() => setShowSchedule(true)}
-          >
-            <Calendar size={20} color={colors.primary} />
-            <Text style={[styles.actionText, { color: colors.text }]}>View Schedule</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.actionCard, { backgroundColor: colors.card }]}
-            onPress={() => navigation.navigate('AcademicPlan')}
-          >
-            <BookOpen size={20} color={colors.primary} />
-            <Text style={[styles.actionText, { color: colors.text }]}>
-              View Academic Plan
+      ) : (
+        <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+          {/* Welcome */}
+          <View style={[styles.welcomeCard, { backgroundColor: colors.card }]}>
+            <Text style={[styles.welcomeTitle, { color: colors.text }]}>
+              Welcome Back{user?.name ? `, ${user.name.split(' ')[0]}` : ''}! 👋
             </Text>
-          </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.actionCard, { backgroundColor: colors.card }]}
-              onPress={() => navigation.navigate('StudentMindMap')}
-            >
-              <Brain size={20} color= "#8b5cf6" />
-              <Text style={[styles.actionText, { color: colors.text }]}>
-                Academic Mind Map
-              </Text>
-            </TouchableOpacity>
-        </View>
-      </ScrollView>
-
-      {/* Schedule Modal (UNCHANGED) */}
-      <Modal visible={showSchedule} transparent animationType="none">
-        <Animated.View
-          style={{
-            flex: 1,
-            backgroundColor: colors.background,
-            transform: [
-              {
-                translateY: animationValue.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [800, 0],
-                }),
-              },
-            ],
-          }}
-        >
-          <View style={{ flex: 1, padding: 20, marginTop:18 }}>
-            <TouchableOpacity onPress={() => setShowSchedule(false)} style={{ padding: 12 }}>
-              <ArrowLeft size={24} color={colors.primary} />
-            </TouchableOpacity>
-
-            <Text
-              style={{
-                color: colors.text,
-                fontSize: 25,
-                fontWeight: '600',
-                textAlign: 'center',
-                marginBottom: 16,
-              }}
-            >
-              {dayName}
+            <Text style={[styles.welcomeText, { color: colors.text }]}>
+              Ready to continue your academic journey?
             </Text>
-
-            <ScrollView contentContainerStyle={{ gap: 12 }}>
-              {courses.map(course => (
-                <View
-                  key={course.id}
-                  style={{
-                    backgroundColor: colors.card,
-                    padding: 16,
-                    borderRadius: 12,
-                    marginTop: 20,
-                  }}
-                >
-                  <Text style={{ fontSize: 20, fontWeight: '700', color: colors.text }}>
-                    {course.title}
-                  </Text>
-                  <Text style={{ fontSize: 16, color: colors.text }}>
-                    {course.description}
-                  </Text>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Clock size={16} color={colors.primary} />
-                    <Text style={{ color: colors.primary }}>{course.time}</Text>
-                  </View>
-                </View>
-              ))}
-            </ScrollView>
           </View>
-        </Animated.View>
-      </Modal>
+
+          {/* Stats */}
+          <View style={styles.statsGrid}>
+            {stats.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <View key={index} style={[styles.statCard, { backgroundColor: colors.card }]}>
+                  <View style={[styles.statIcon, { backgroundColor: `${stat.color}15` }]}>
+                    <Icon size={24} color={stat.color} />
+                  </View>
+                  <Text style={[styles.statValue, { color: colors.text }]}>{stat.value}</Text>
+                  <Text style={[styles.statLabel, { color: colors.text }]}>{stat.label}</Text>
+                </View>
+              );
+            })}
+          </View>
+
+          {/* 1. Academic Journey Horizontal Card */}
+          <PersonalMapCard />
+
+          {/* 2. GPA Progress Chart */}
+          {studentData?.Education?.Semesters && studentData.Education.Semesters.length > 0 && (
+            <View style={[styles.chartSection, { backgroundColor: colors.card }]}>
+              <Text style={[styles.sectionTitle, { color: colors.text, marginBottom: 16 }]}>
+                GPA Progress
+              </Text>
+              <GPAProgressChart
+                semesters={studentData.Education.Semesters.map((sem) => ({
+                  term: sem.Term,
+                  semesterGpa: sem.SemesterGpa,
+                  cumulativeGpa: sem.CumulativeGpa,
+                }))}
+              />
+            </View>
+          )}
+
+          {/* 3. Academic Plan Widget (Tracks Style) */}
+          <AcademicPlanWidget />
+
+          {/* 4. Specialization Tracks */}
+          <View style={{ marginTop: 8 }}>
+            <TracksWidget />
+          </View>
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 }
@@ -266,7 +187,7 @@ const styles = StyleSheet.create({
   logoPal: {
     color: '#0F172A',
   },
-    actionCard: {
+  actionCard: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
@@ -285,41 +206,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#1e293b',
   },
-  cardsSection: {
-    marginTop: 24,
-    marginHorizontal: 16,
-  },
-  card: {
-    padding: 20,
-    borderRadius: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    marginBottom: 8,
-  },
-  cardDescription: {
-    fontSize: 14,
-    color: '#64748b',
-    marginBottom: 16,
-  },
-  cardButton: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: '#3b82f6',
-    borderRadius: 8,
+  profileButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.05)',
   },
-  cardButtonText: {
-    fontSize: 14,
-    color: '#ffffff',
-    fontWeight: '600',
+  profileInitial: {
+    fontSize: 18,
+    fontWeight: '800',
   },
   content: {
     flex: 1,
@@ -390,5 +288,22 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#1e293b',
     marginBottom: 12,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  chartSection: {
+    backgroundColor: '#ffffff',
+    marginHorizontal: 16,
+    marginBottom: 24,
+    padding: 20,
+    borderRadius: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
   },
 });

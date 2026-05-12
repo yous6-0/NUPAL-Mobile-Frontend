@@ -1,13 +1,29 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { User, LogOut, Bell, Shield, HelpCircle, Moon } from 'lucide-react-native';
+import { User, LogOut, Bell, Shield, HelpCircle, Moon, Book, Award, GraduationCap } from 'lucide-react-native';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 export function ProfileScreen() {
-    const { logout } = useAuth();
-    const { isDark, toggleTheme, colors } = useTheme(); // use colors from theme
+    const { logout, user } = useAuth();
+    const { isDark, toggleTheme, colors } = useTheme();
+
+    // Calculate academic stats
+    const studentData = user?.studentData;
+    const totalCredits = studentData?.Education?.TotalCredits || 0;
+
+    // Determine academic level
+    let academicLevel = 'Freshman';
+    if (totalCredits >= 90) academicLevel = 'Senior';
+    else if (totalCredits >= 60) academicLevel = 'Junior';
+    else if (totalCredits >= 30) academicLevel = 'Sophomore';
+
+    // Get latest GPA
+    const semesters = studentData?.Education?.Semesters || [];
+    const latestGpa = semesters.length > 0
+        ? semesters[semesters.length - 1].CumulativeGpa
+        : 0;
 
     const menuItems = [
         { icon: User, label: 'Account Settings', color: '#3b82f6' },
@@ -28,8 +44,27 @@ export function ProfileScreen() {
                     <View style={styles.avatar}>
                         <User size={40} color="#ffffff" />
                     </View>
-                    <Text style={[styles.userName, { color: colors.text }]}>Student User</Text>
-                    <Text style={[styles.userEmail, { color: isDark ? '#cbd5e1' : '#64748b' }]}>student@nu.edu.eg</Text>
+                    <Text style={[styles.userName, { color: colors.text }]}>{user?.name || 'Student User'}</Text>
+                    <Text style={[styles.userEmail, { color: isDark ? '#cbd5e1' : '#64748b' }]}>{user?.email || 'student@nu.edu.eg'}</Text>
+                </View>
+
+                {/* Academic Overview */}
+                <View style={[styles.statsRow, { marginHorizontal: 16, marginBottom: 24 }]}>
+                    <View style={[styles.statItem, { backgroundColor: colors.card }]}>
+                        <GraduationCap size={20} color="#3b82f6" />
+                        <Text style={[styles.statValue, { color: colors.text }]}>{academicLevel}</Text>
+                        <Text style={[styles.statLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>Level</Text>
+                    </View>
+                    <View style={[styles.statItem, { backgroundColor: colors.card }]}>
+                        <Award size={20} color="#f59e0b" />
+                        <Text style={[styles.statValue, { color: colors.text }]}>{latestGpa.toFixed(2)}</Text>
+                        <Text style={[styles.statLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>GPA</Text>
+                    </View>
+                    <View style={[styles.statItem, { backgroundColor: colors.card }]}>
+                        <Book size={20} color="#10b981" />
+                        <Text style={[styles.statValue, { color: colors.text }]}>{totalCredits}</Text>
+                        <Text style={[styles.statLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>Credits</Text>
+                    </View>
                 </View>
 
                 {/* Menu Items */}
@@ -47,19 +82,7 @@ export function ProfileScreen() {
                         );
                     })}
 
-                    {/* Dark Mode Toggle */}
-                    <View style={styles.menuItem}>
-                        <View style={[styles.iconContainer, { backgroundColor: '#8b5cf615' }]}>
-                            <Moon size={22} color="#8b5cf6" />
-                        </View>
-                        <Text style={[styles.menuLabel, { color: colors.text }]}>Dark Mode</Text>
-                        <Switch
-                            value={isDark}
-                            onValueChange={toggleTheme}
-                            trackColor={{ false: '#e2e8f0', true: '#3b82f6' }}
-                            thumbColor={isDark ? '#ffffff' : '#f8fafc'}
-                        />
-                    </View>
+
                 </View>
 
                 {/* Logout Button */}
@@ -119,6 +142,30 @@ const styles = StyleSheet.create({
     },
     userEmail: {
         fontSize: 14,
+    },
+    statsRow: {
+        flexDirection: 'row',
+        gap: 12,
+    },
+    statItem: {
+        flex: 1,
+        padding: 16,
+        borderRadius: 12,
+        alignItems: 'center',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 2,
+        gap: 4,
+    },
+    statValue: {
+        fontSize: 16,
+        fontWeight: '700',
+        marginTop: 4,
+    },
+    statLabel: {
+        fontSize: 12,
     },
     menuSection: {
         marginHorizontal: 16,

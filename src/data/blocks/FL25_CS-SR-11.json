@@ -1,0 +1,68 @@
+{
+  "block_id": "CS-SR-11",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Calculus III",
+      "section": "06",
+      "type": "L",
+      "instructor": "Mohamed Kasem",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 155"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 129"
+    },
+    {
+      "course_name": "Data Mining and Analytics",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Mohammed Musaad",
+      "day": "Wednesday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 2 - F37"
+    },
+    {
+      "course_name": "Data Mining and Analytics",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ebrahim Abdelbaky",
+      "day": "Wednesday",
+      "start_time": "18:30",
+      "end_time": "20:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "06B",
+      "type": "T",
+      "instructor": "Reem Ali",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 364"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "02B",
+      "type": "L",
+      "instructor": "Noura Kassem, Amira Mahmoud",
+      "day": "Saturday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - G18"
+    }
+  ]
+}

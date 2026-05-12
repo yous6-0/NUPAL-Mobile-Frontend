@@ -16,6 +16,12 @@ import { useAuth } from '../auth/AuthContext';
 import { BottomTabBar } from '../components/navigation/BottomTabBar';
 import AcademicPlanScreen from '../screens/AcademicPlanScreen';
 import StudentMindMap from '../screens/StudentMindMap';
+import { SchedulingScreen } from '../screens/SchedulingScreen';
+import AdminDashboardScreen from '../screens/Admin/AdminDashboardScreen';
+import AdminStudentsScreen from '../screens/Admin/AdminStudentsScreen';
+import AdminRecommendationsScreen from '../screens/Admin/AdminRecommendationsScreen';
+import AdminCourseMappingsScreen from '../screens/Admin/AdminCourseMappingsScreen';
+import AdminBlocksScreen from '../screens/Admin/AdminBlocksScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -39,16 +45,40 @@ function MainTabs() {
         component={ChatScreen}
         options={{ tabBarLabel: 'Chatbot' }}
       />
-      <Tab.Screen
+      {/* CourtReservation hidden for now - will be implemented in grad 2 */}
+      {/* <Tab.Screen
         name="CourtReservation"
         component={CourtReservationScreen}
         options={{ tabBarLabel: 'Courts' }}
-      />
+      /> */}
       <Tab.Screen
         name="CareerHub"
         component={CareerHubScreen}
         options={{ tabBarLabel: 'Career Hub' }}
       />
+      <Tab.Screen
+        name="Scheduling"
+        component={SchedulingScreen}
+        options={{ tabBarLabel: 'Schedule' }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+function AdminTabs() {
+  return (
+    <Tab.Navigator
+      tabBar={(props) => <BottomTabBar {...props} />}
+      screenOptions={{
+        headerShown: false,
+      }}
+      initialRouteName="Overview"
+    >
+      <Tab.Screen name="Overview" component={AdminDashboardScreen} options={{ tabBarLabel: 'Overview' }} />
+      <Tab.Screen name="Students" component={AdminStudentsScreen} options={{ tabBarLabel: 'Students' }} />
+      <Tab.Screen name="RLEngine" component={AdminRecommendationsScreen} options={{ tabBarLabel: 'RL Engine' }} />
+      <Tab.Screen name="Courses" component={AdminCourseMappingsScreen} options={{ tabBarLabel: 'Courses' }} />
+      <Tab.Screen name="Blocks" component={AdminBlocksScreen} options={{ tabBarLabel: 'Blocks' }} />
     </Tab.Navigator>
   );
 }
@@ -63,15 +93,18 @@ export type RootStackParamList = {
   Landing: undefined;
   WelcomeFlow: undefined;
   StudentMindMap: undefined;
+  Scheduling: undefined;
 };
 
 
 export function AppNavigator() {
-  const { user, loading, hasSeenWelcome } = useAuth();
+  const { user, loading, hasSeenWelcome, isAdmin } = useAuth();
 
   if (loading) {
     return null;
   }
+
+  console.log('[AppNavigator] State:', { user: !!user, loading, hasSeenWelcome });
 
   return (
     <NavigationContainer>
@@ -80,21 +113,21 @@ export function AppNavigator() {
           screenOptions={{
             headerShown: false,
           }}
+          initialRouteName="Main"
         >
-          <Stack.Screen name="Main" component={MainTabs} />
+          <Stack.Screen name="Main" component={isAdmin ? AdminTabs : MainTabs} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
           <Stack.Screen name="About" component={AboutScreen} />
           <Stack.Screen name="Contact" component={ContactScreen} />
           <Stack.Screen name="AcademicPlan" component={AcademicPlanScreen} options={{ headerShown: false }} />
           <Stack.Screen name="StudentMindMap" component={StudentMindMap} options={{ headerShown: false }} />
-
         </Stack.Navigator>
       ) : (
         <Stack.Navigator
           screenOptions={{
             headerShown: false,
           }}
-          initialRouteName={hasSeenWelcome ? 'Landing' : 'WelcomeFlow'}
+          initialRouteName='WelcomeFlow'
         >
           <Stack.Screen name="WelcomeFlow" component={WelcomeFlowScreen} />
           <Stack.Screen name="Landing" component={LandingScreen} />

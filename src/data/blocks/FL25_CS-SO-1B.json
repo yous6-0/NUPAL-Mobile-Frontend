@@ -1,0 +1,118 @@
+{
+  "block_id": "CS-SO-1B",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SO",
+  "courses": [
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Haneen Mohamed",
+      "day": "Sunday",
+      "start_time": "9:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus II",
+      "section": "02B",
+      "type": "T",
+      "instructor": "Hager Eldaadaa",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 216-A"
+    },
+    {
+      "course_name": "Data Structures and Algorithms",
+      "section": "01",
+      "type": "L",
+      "instructor": "Walaa Asal",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 144"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus II",
+      "section": "02",
+      "type": "L",
+      "instructor": "Afaf Mokhtar",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 139"
+    },
+    {
+      "course_name": "Data Structures and Algorithms",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Nada Maamoun",
+      "day": "Monday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 01"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "01",
+      "type": "L",
+      "instructor": "Walid Abdelhamid",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 150"
+    },
+    {
+      "course_name": "Writing Skills",
+      "section": "08",
+      "type": "L",
+      "instructor": "Yasmine Shahin",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 2 - F45"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "01",
+      "type": "L",
+      "instructor": "Reda Abdelbaset",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 9"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "01B",
+      "type": "T",
+      "instructor": "Abdullah Hegazy",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 2 - B12 B"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "01A",
+      "type": "T",
+      "instructor": "Silvana Girges",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "15:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Writing Skills",
+      "section": "08",
+      "type": "L",
+      "instructor": "Yasmine Shahin",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "11:29",
+      "room": "University Building 2 - F34"
+    }
+  ]
+}

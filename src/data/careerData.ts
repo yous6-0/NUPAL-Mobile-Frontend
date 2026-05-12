@@ -13,6 +13,7 @@ export interface CareerPath {
         importance: 'Critical' | 'Important' | 'Bonus';
     }[];
     learningPath: string[];
+    roadmapUrl?: string;
 }
 
 export const careerPaths: CareerPath[] = [
@@ -40,7 +41,8 @@ export const careerPaths: CareerPath[] = [
             'Master core algorithms and data structures',
             'Build full-stack project with React & Node',
             'Learn system design principles'
-        ]
+        ],
+        roadmapUrl: 'https://roadmap.sh/full-stack'
     },
     {
         id: 'ai-engineer',
@@ -66,7 +68,8 @@ export const careerPaths: CareerPath[] = [
             'Deep dive into Neural Networks',
             'Build an LLM-powered application',
             'Learn MLOps for deployment'
-        ]
+        ],
+        roadmapUrl: 'https://roadmap.sh/ai-engineer'
     },
     {
         id: 'data-scientist',
@@ -92,7 +95,8 @@ export const careerPaths: CareerPath[] = [
             'Master Statistical Analysis',
             'Learn Advanced SQL & dbt',
             'Create a predictive modeling portfolio'
-        ]
+        ],
+        roadmapUrl: 'https://roadmap.sh/data-analyst'
     },
     {
         id: 'cloud-engineer',
@@ -118,6 +122,7 @@ export const careerPaths: CareerPath[] = [
             'Get AWS/Azure Certified',
             'Master Docker & Kubernetes',
             'Build Infrastructure as Code projects'
-        ]
+        ],
+        roadmapUrl: 'https://roadmap.sh/devops'
     },
 ];
