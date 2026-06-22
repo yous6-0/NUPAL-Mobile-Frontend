@@ -1,16 +1,18 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  ActivityIndicator, RefreshControl,
+  ActivityIndicator, RefreshControl, TextInput, Alert, Modal
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
-  Users, Brain, BookOpen, Layers, TrendingUp, Shield, Settings, LogOut
+  Users, Brain, BookOpen, Layers, TrendingUp, Shield, Settings, LogOut, ClipboardList, ChevronRight, Edit3, Menu, ChevronDown, X, Check
 } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../auth/AuthContext';
+import { useNavigation } from '@react-navigation/native';
 import { adminApi } from '../../services/api/adminApi';
 import type { AdminSystemStats } from '../../services/api/types/admin.types';
+import { AdminDrawerModal } from '../../components/navigation/AdminDrawerModal';
 
 // ── Stat Card ───────────────────────────────────────────────────────────────
 function StatCard({ title, value, subtitle, icon, accent }: {
@@ -52,10 +54,17 @@ function BarRow({ label, count, max, color }: {
 export default function AdminDashboardScreen() {
   const { colors } = useTheme();
   const { logout } = useAuth();
+  const navigation = useNavigation<any>();
   const [stats, setStats] = useState<AdminSystemStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
+  const [semesterModalVisible, setSemesterModalVisible] = useState(false);
+
+  // Active semester editor
+  const [semesterEdit, setSemesterEdit] = useState('');
+  const [semesterSaving, setSemesterSaving] = useState(false);
 
   const load = useCallback(async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true); else setLoading(true);
@@ -63,6 +72,7 @@ export default function AdminDashboardScreen() {
     try {
       const data = await adminApi.getStats();
       setStats(data);
+      setSemesterEdit(data.activeSemester || '');
     } catch (e: any) {
       setError(e.message || 'Failed to load stats');
     } finally {
@@ -70,6 +80,21 @@ export default function AdminDashboardScreen() {
       setRefreshing(false);
     }
   }, []);
+
+  const handleSetSemester = async (selectedSemester: string) => {
+    setSemesterModalVisible(false);
+    if (!selectedSemester) return;
+    setSemesterSaving(true);
+    try {
+      await adminApi.updateActiveSemester(selectedSemester);
+      Alert.alert('Success', `Active semester set to "${selectedSemester}".`);
+      load();
+    } catch (e: any) {
+      Alert.alert('Error', e?.message || 'Failed to update semester.');
+    } finally {
+      setSemesterSaving(false);
+    }
+  };
 
   useEffect(() => { load(); }, [load]);
 
@@ -121,6 +146,9 @@ export default function AdminDashboardScreen() {
         <TouchableOpacity onPress={logout} style={styles.logoutBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
           <LogOut size={20} color={colors.danger} />
         </TouchableOpacity>
+        <TouchableOpacity onPress={() => setDrawerVisible(true)} style={styles.logoutBtn} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <Menu size={24} color={colors.text} />
+        </TouchableOpacity>
       </View>
 
       <ScrollView
@@ -150,7 +178,7 @@ export default function AdminDashboardScreen() {
         {/* Academic Standing */}
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.cardTitle, { color: colors.text }]}>Academic Standing</Text>
-          {['Freshman (0-29)', 'Sophomore (30-59)', 'Junior (60-89)', 'Senior (90+)'].map(label => (
+          {['Freshman (0-35)', 'Sophomore (36-70)', 'Junior (71-105)', 'Senior (106-135)'].map(label => (
             <BarRow key={label} label={label} count={levelDist[label] || 0} max={maxDist} color="#3b82f6" />
           ))}
         </View>
@@ -168,8 +196,72 @@ export default function AdminDashboardScreen() {
               max={Math.max(stats.rlJobs.total, 1)} color={row.color} />
           ))}
         </View>
+        {/* Active Semester Setter */}
+        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <Edit3 size={16} color="#6366f1" />
+            <Text style={[styles.cardTitle, { color: colors.text, marginBottom: 0 }]}>Set Active Semester</Text>
+          </View>
+          <TouchableOpacity 
+            style={[styles.semesterInput, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderColor: colors.border, backgroundColor: colors.background }]}
+            onPress={() => setSemesterModalVisible(true)}
+            disabled={semesterSaving}
+          >
+            <Text style={{ color: stats.activeSemester ? colors.text : colors.muted }}>
+              {semesterSaving ? 'Updating...' : (stats.activeSemester || 'Select Semester')}
+            </Text>
+            <ChevronDown size={16} color={colors.muted} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Registrations Shortcut */}
+        <TouchableOpacity
+          style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: 12 }]}
+          onPress={() => navigation.navigate('AdminRegistrations')}
+          activeOpacity={0.75}
+        >
+          <View style={[styles.statIcon, { backgroundColor: '#f59e0b18' }]}>
+            <ClipboardList size={18} color="#f59e0b" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.cardTitle, { color: colors.text, marginBottom: 2 }]}>Student Registrations</Text>
+            <Text style={[{ color: colors.muted, fontSize: 12 }]}>Review and approve submitted schedules</Text>
+          </View>
+          <ChevronRight size={18} color={colors.muted} />
+        </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+        <AdminDrawerModal visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
+
+        <Modal visible={semesterModalVisible} transparent animationType="fade">
+          <View style={styles.modalOverlay}>
+            <View style={[styles.modalContent, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
+                <Text style={[styles.modalTitle, { color: colors.text }]}>Select Active Semester</Text>
+                <TouchableOpacity onPress={() => setSemesterModalVisible(false)}>
+                  <X size={20} color={colors.muted} />
+                </TouchableOpacity>
+              </View>
+              
+              {stats?.availableSemesters && stats.availableSemesters.length > 0 ? (
+                stats.availableSemesters.map((sem: string) => (
+                  <TouchableOpacity
+                    key={sem}
+                    style={[styles.modalOption, { borderBottomColor: colors.border }]}
+                    onPress={() => handleSetSemester(sem)}
+                  >
+                    <Text style={[styles.modalOptionText, { color: colors.text, fontWeight: stats.activeSemester === sem ? '700' : '400' }]}>
+                      {sem}
+                    </Text>
+                    {stats.activeSemester === sem && <Check size={16} color={colors.primary} />}
+                  </TouchableOpacity>
+                ))
+              ) : (
+                <Text style={{ padding: 20, textAlign: 'center', color: colors.muted }}>No available semesters.</Text>
+              )}
+            </View>
+          </View>
+        </Modal>
+      </SafeAreaView>
   );
 }
 
@@ -197,4 +289,12 @@ const styles = StyleSheet.create({
   barTrack: { flex: 1, height: 8, borderRadius: 4, overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: 4 },
   barCount: { width: 28, textAlign: 'right', fontSize: 13, fontWeight: '600' },
+  semesterInput: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 12 },
+  setBtn: { paddingHorizontal: 18, paddingVertical: 10, borderRadius: 10, minWidth: 52, alignItems: 'center', justifyContent: 'center' },
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: 20 },
+  modalContent: { borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
+  modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderBottomWidth: 1 },
+  modalTitle: { fontSize: 16, fontWeight: '700' },
+  modalOption: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderBottomWidth: 1 },
+  modalOptionText: { fontSize: 15 },
 });

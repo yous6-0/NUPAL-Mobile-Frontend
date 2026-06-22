@@ -173,6 +173,75 @@ export async function getActiveSemester(): Promise<string> {
     return data.semester;
 }
 
+export interface RegisterSchedulePayload {
+    studentId: string;
+    studentName: string;
+    studentEmail: string;
+    selectedBlock: Block;
+    isFromRecommendation: boolean;
+    isFromRl: boolean;
+    isModified: boolean;
+}
+
+export async function registerSchedule(payload: RegisterSchedulePayload): Promise<{ message: string; registrationId: string }> {
+    return baseClient.post<{ message: string; registrationId: string }>('/api/scheduling/register', payload);
+}
+
+/** Returns the student's current active (Pending/Approved) registration. */
+export async function getMyRegistration(): Promise<any> {
+    return baseClient.get<any>('/api/scheduling/my-registration');
+}
+
+/** Returns the student's most recent registration (including Rejected ones). */
+export async function getLatestRegistration(): Promise<any> {
+    return baseClient.get<any>('/api/scheduling/latest-registration');
+}
+
+function normalizeRegistration(reg: any | null | undefined): any | null {
+    if (!reg) return null;
+    const selectedBlock = reg.selectedBlock ?? reg.selected_block ?? reg.SelectedBlock;
+    return { ...reg, selectedBlock };
+}
+
+function normalizeScheduleResponse(raw: any | null): {
+    activeRegistration: any | null;
+    latestRegistration: any | null;
+} {
+    if (!raw) return { activeRegistration: null, latestRegistration: null };
+    return {
+        activeRegistration: normalizeRegistration(
+            raw.activeRegistration ?? raw.ActiveRegistration ?? null,
+        ),
+        latestRegistration: normalizeRegistration(
+            raw.latestRegistration ?? raw.LatestRegistration ?? null,
+        ),
+    };
+}
+
+/**
+ * Primary entry point for My Schedule.
+ * Tries GET /api/scheduling/my-schedule first; if that 404s, falls back to
+ * calling getMyRegistration + getLatestRegistration in parallel (mirrors web).
+ */
+export async function getMySchedule(): Promise<{
+    activeRegistration: any | null;
+    latestRegistration: any | null;
+}> {
+    try {
+        const raw = await baseClient.get<any>('/api/scheduling/my-schedule');
+        return normalizeScheduleResponse(raw);
+    } catch {
+        const [active, latest] = await Promise.all([
+            getMyRegistration().catch(() => null),
+            getLatestRegistration().catch(() => null),
+        ]);
+        return {
+            activeRegistration: normalizeRegistration(active),
+            latestRegistration: normalizeRegistration(latest),
+        };
+    }
+}
+
 export const schedulingApi = {
     getBlocks,
     getBlock,
@@ -182,4 +251,8 @@ export const schedulingApi = {
     getRecommendations,
     getCourseMappings,
     getActiveSemester,
+    registerSchedule,
+    getMyRegistration,
+    getLatestRegistration,
+    getMySchedule,
 };

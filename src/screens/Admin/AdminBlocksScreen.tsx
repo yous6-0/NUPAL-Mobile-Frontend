@@ -6,12 +6,14 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   Layers, Trash2, ChevronDown, ChevronUp, Calendar,
-  Search, Upload, Plus, FileText, X,
+  Search, Upload, Plus, FileText, X, Edit3, Menu, ChevronLeft
 } from 'lucide-react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import { useTheme } from '../../contexts/ThemeContext';
 import { adminApi } from '../../services/api/adminApi';
 import { apiClient } from '../../services/api/baseClient';
+import { AdminDrawerModal } from '../../components/navigation/AdminDrawerModal';
+import { useNavigation } from '@react-navigation/native';
 
 const LEVELS = ['ALL', 'FR', 'SO', 'JR', 'SR'];
 const SEMESTERS = ['ALL', 'Fall 2025', 'Spring 2026'];
@@ -34,6 +36,8 @@ export default function AdminBlocksScreen() {
   const [semester, setSemester] = useState('ALL');
   const [search, setSearch] = useState('');
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [drawerVisible, setDrawerVisible] = useState(false);
+  const navigation = useNavigation<any>();
 
   // Add Block Modal
   const [showAddModal, setShowAddModal] = useState(false);
@@ -48,6 +52,11 @@ export default function AdminBlocksScreen() {
     totalCredits: 15,
   });
   const [savingManual, setSavingManual] = useState(false);
+
+  // Edit Block Modal
+  const [editBlock, setEditBlock] = useState<BlockItem | null>(null);
+  const [editForm, setEditForm] = useState({ blockId: '', semester: 'Fall 2025', totalCredits: 15 });
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const load = useCallback(async (isRefresh = false) => {
     isRefresh ? setRefreshing(true) : setLoading(true);
@@ -93,6 +102,30 @@ export default function AdminBlocksScreen() {
         },
       },
     ]);
+  };
+
+  const handleOpenEdit = (item: BlockItem) => {
+    setEditForm({ blockId: item.blockId, semester: item.semester || 'Fall 2025', totalCredits: item.totalCredits });
+    setEditBlock(item);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editBlock) return;
+    setSavingEdit(true);
+    try {
+      await adminApi.updateBlock(editBlock.blockId, editBlock.semester || '', {
+        blockId: editForm.blockId,
+        semester: editForm.semester,
+        totalCredits: editForm.totalCredits,
+        courses: editBlock.courses,
+      });
+      setEditBlock(null);
+      await load(true);
+    } catch (e: any) {
+      Alert.alert('❌ Error', e.message || 'Failed to update block.');
+    } finally {
+      setSavingEdit(false);
+    }
   };
 
   // PDF Upload
@@ -194,6 +227,13 @@ export default function AdminBlocksScreen() {
             </View>
           </View>
           <TouchableOpacity
+            onPress={() => handleOpenEdit(item)}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            style={{ marginRight: 6 }}
+          >
+            <Edit3 size={16} color={colors.primary} />
+          </TouchableOpacity>
+          <TouchableOpacity
             onPress={() => handleDelete(item.blockId, item.semester)}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             style={{ marginRight: 8 }}
@@ -235,6 +275,9 @@ export default function AdminBlocksScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginRight: 12 }}>
+          <ChevronLeft size={24} color={colors.text} />
+        </TouchableOpacity>
         <View style={[styles.headerIcon, { backgroundColor: '#3b82f618' }]}>
           <Layers size={18} color="#3b82f6" />
         </View>
@@ -247,6 +290,9 @@ export default function AdminBlocksScreen() {
           style={[styles.addBtn, { backgroundColor: colors.primary }]}
         >
           <Plus size={16} color="#fff" />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setDrawerVisible(true)} style={{ marginLeft: 8 }} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <Menu size={24} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -269,7 +315,7 @@ export default function AdminBlocksScreen() {
 
       {/* Level + Semester Filters */}
       <View style={styles.filtersContainer}>
-        <View style={styles.filterRow}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
           {LEVELS.map(l => (
             <TouchableOpacity
               key={l}
@@ -279,8 +325,8 @@ export default function AdminBlocksScreen() {
               <Text style={[styles.filterText, { color: level === l ? '#fff' : colors.muted }]}>{l}</Text>
             </TouchableOpacity>
           ))}
-        </View>
-        <View style={styles.filterRow}>
+        </ScrollView>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
           {SEMESTERS.map(s => (
             <TouchableOpacity
               key={s}
@@ -292,7 +338,7 @@ export default function AdminBlocksScreen() {
               </Text>
             </TouchableOpacity>
           ))}
-        </View>
+        </ScrollView>
       </View>
 
       {loading ? (
@@ -432,6 +478,60 @@ export default function AdminBlocksScreen() {
           </ScrollView>
         </SafeAreaView>
       </Modal>
+
+      {/* ── Edit Block Modal ─────────────────────────────────────────── */}
+      <Modal visible={!!editBlock} animationType="slide" presentationStyle="pageSheet">
+        <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+          <View style={[styles.header, { borderBottomColor: colors.border }]}>
+            <TouchableOpacity onPress={() => setEditBlock(null)}>
+              <X size={22} color={colors.text} />
+            </TouchableOpacity>
+            <Text style={[styles.headerTitle, { color: colors.text, marginLeft: 12 }]}>Edit Block</Text>
+          </View>
+
+          <ScrollView contentContainerStyle={styles.modalScroll}>
+            <Text style={[styles.formLabel, { color: colors.muted }]}>Block ID</Text>
+            <TextInput
+              style={[styles.formInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}
+              value={editForm.blockId}
+              onChangeText={t => setEditForm(f => ({ ...f, blockId: t }))}
+              placeholder="e.g. BLK-FR-001"
+              placeholderTextColor={colors.muted}
+            />
+
+            <Text style={[styles.formLabel, { color: colors.muted }]}>Semester</Text>
+            <View style={styles.filterRow}>
+              {['Fall 2025', 'Spring 2026'].map(s => (
+                <TouchableOpacity
+                  key={s}
+                  style={[styles.semFilterBtn, editForm.semester === s && { backgroundColor: '#6366f1' }]}
+                  onPress={() => setEditForm(f => ({ ...f, semester: s }))}
+                >
+                  <Text style={[styles.filterText, { color: editForm.semester === s ? '#fff' : colors.muted }]}>{s}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
+            <Text style={[styles.formLabel, { color: colors.muted }]}>Total Credits</Text>
+            <TextInput
+              style={[styles.formInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.card }]}
+              value={String(editForm.totalCredits)}
+              onChangeText={t => setEditForm(f => ({ ...f, totalCredits: parseInt(t) || 0 }))}
+              keyboardType="number-pad"
+            />
+
+            <TouchableOpacity
+              style={[styles.parseBtn, { backgroundColor: savingEdit ? colors.border : colors.primary, marginTop: 24 }]}
+              onPress={handleSaveEdit}
+              disabled={savingEdit}
+            >
+              {savingEdit ? <ActivityIndicator size="small" color="#fff" /> : null}
+              <Text style={styles.parseBtnText}>{savingEdit ? 'Saving…' : 'Save Changes'}</Text>
+            </TouchableOpacity>
+          </ScrollView>
+        </SafeAreaView>
+      </Modal>
+      <AdminDrawerModal visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
     </SafeAreaView>
   );
 }

@@ -19,12 +19,13 @@ import {
   Brain,
   BookOpen,
   Layers,
+  ClipboardList,
+  Mail,
 } from 'lucide-react-native';
 
 const icons = {
   Dashboard: LayoutDashboard,
   Chat: MessageSquare,
-  CourtReservation: Calendar,
   CareerHub: Briefcase,
   Scheduling: CalendarDays,
   Admin: Shield,
@@ -33,10 +34,12 @@ const icons = {
   RLEngine: Brain,
   Courses: BookOpen,
   Blocks: Layers,
+  Registrations: ClipboardList,
+  Messages: Mail,
 };
 
-// Hide CourtReservation tab (Chat is now visible but not integrated with backend)
-const hiddenTabs = ['CourtReservation'];
+// Hide tabs that shouldn't be visible
+const hiddenTabs: string[] = [];
 
 export function BottomTabBar({
   state,

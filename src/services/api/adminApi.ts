@@ -94,10 +94,23 @@ export const adminApi = {
     );
   },
 
-  deleteBlock: (blockId: string, semester?: string): Promise<{ message: string }> => {
+    deleteBlock: (blockId: string, semester?: string): Promise<{ message: string }> => {
     const query = semester && semester !== 'ALL' ? `?semester=${encodeURIComponent(semester)}` : '';
     return apiClient.delete<{ message: string }>(
       `/api/admin/blocks/${encodeURIComponent(blockId)}${query}`
     );
   },
+
+  // ── Registrations ─────────────────────────────────────────────────────────
+
+  getRegistrations: (): Promise<any[]> =>
+    apiClient.get<any[]>('/api/admin/registrations'),
+
+  approveRegistration: (id: string, payload: { status: 'Approved' | 'Rejected', adminNote?: string }): Promise<{ message: string }> =>
+    apiClient.post<{ message: string }>(`/api/admin/registrations/${id}/approve`, payload),
+
+  // ── Contact Messages ──────────────────────────────────────────────────────
+
+  getContactMessages: (): Promise<any[]> =>
+    apiClient.get<any[]>('/api/contact'),
 };

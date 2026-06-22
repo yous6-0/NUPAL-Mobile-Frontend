@@ -4,10 +4,12 @@ import {
   ActivityIndicator, RefreshControl, Modal, ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Users, Search, X, ChevronRight, GraduationCap } from 'lucide-react-native';
+import { Users, Search, X, ChevronRight, GraduationCap, Menu, ChevronLeft } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { adminApi } from '../../services/api/adminApi';
 import type { AdminStudentSummary, AdminStudentDetail } from '../../services/api/types/admin.types';
+import { AdminDrawerModal } from '../../components/navigation/AdminDrawerModal';
+import { useNavigation } from '@react-navigation/native';
 
 export default function AdminStudentsScreen() {
   const { colors } = useTheme();
@@ -18,6 +20,8 @@ export default function AdminStudentsScreen() {
   const [detail, setDetail] = useState<AdminStudentDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [showDetail, setShowDetail] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
+  const navigation = useNavigation<any>();
 
   const load = useCallback(async (isRefresh = false) => {
     isRefresh ? setRefreshing(true) : setLoading(true);
@@ -81,6 +85,9 @@ export default function AdminStudentsScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginRight: 12 }}>
+          <ChevronLeft size={24} color={colors.text} />
+        </TouchableOpacity>
         <View style={[styles.headerIcon, { backgroundColor: colors.primary + '18' }]}>
           <Users size={18} color={colors.primary} />
         </View>
@@ -88,6 +95,9 @@ export default function AdminStudentsScreen() {
           <Text style={[styles.headerTitle, { color: colors.text }]}>Students</Text>
           <Text style={[styles.headerSub, { color: colors.muted }]}>{students.length} registered</Text>
         </View>
+        <TouchableOpacity onPress={() => setDrawerVisible(true)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <Menu size={24} color={colors.text} />
+        </TouchableOpacity>
       </View>
 
       {/* Search */}
@@ -176,6 +186,7 @@ export default function AdminStudentsScreen() {
           )}
         </SafeAreaView>
       </Modal>
+      <AdminDrawerModal visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
     </SafeAreaView>
   );
 }

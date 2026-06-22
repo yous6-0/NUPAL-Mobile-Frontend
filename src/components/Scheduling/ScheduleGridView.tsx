@@ -9,12 +9,12 @@ interface Props {
 }
 
 const DAYS: DayOfWeek[] = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const HOURS = Array.from({ length: 13 }, (_, i) => i + 7); // 7 to 19 (7 AM to 7 PM)
+const HOURS = Array.from({ length: 15 }, (_, i) => i + 7); // 7 to 21 (7 AM to 9 PM)
 
-const ROW_HEIGHT = 45; // reduced row height to fit more on screen
-const COL_WIDTH = 90;  // slightly thinner columns
+const ROW_HEIGHT = 50; // increased row height for readability
+const COL_WIDTH = 120; // wider columns for more text
 const TIME_COL_WIDTH = 60;
-const HEADER_HEIGHT = 40;
+const HEADER_HEIGHT = 45;
 
 export const ScheduleGridView: React.FC<Props> = ({ courses, onCoursePress }) => {
     const { colors } = useTheme();
@@ -85,16 +85,21 @@ export const ScheduleGridView: React.FC<Props> = ({ courses, onCoursePress }) =>
                                 const style = getBlockStyle(course);
                                 if (!style) return null;
 
+                                const color = course.color || '#10b981';
+                                const bgColor = color.length === 7 ? color + '26' : color; // 15% opacity
+
                                 return (
                                     <TouchableOpacity
                                         key={`${course.courseId}-${idx}`}
-                                        style={[styles.courseBlock, style, { backgroundColor: '#ffffff', borderLeftColor: course.color || '#10b981', borderLeftWidth: 4 }]}
+                                        style={[styles.courseBlock, style, { backgroundColor: bgColor, borderLeftColor: color, borderLeftWidth: 3 }]}
                                         onPress={() => onCoursePress?.(course)}
                                         activeOpacity={0.8}
                                     >
-                                        <Text style={[styles.blockTextTime, { color: '#475569' }]} numberOfLines={1}>{formatHour(parseInt(course.start.split(':')[0]))}</Text>
-                                        <Text style={styles.blockText} numberOfLines={2}>
-                                            {course.courseId}
+                                        <Text style={[styles.blockText, { color: color }]} numberOfLines={2}>
+                                            {course.courseName || course.courseId}
+                                        </Text>
+                                        <Text style={[styles.blockTextTime, { color: color, opacity: 0.8 }]} numberOfLines={1}>
+                                            {course.start} - {course.end}
                                         </Text>
                                     </TouchableOpacity>
                                 );
@@ -160,23 +165,17 @@ const styles = StyleSheet.create({
         marginLeft: 2,
         marginTop: 2,
         borderRadius: 4,
-        padding: 4,
+        padding: 6,
         overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.15,
-        shadowRadius: 2,
-        elevation: 2,
-    },
-    blockTextTime: {
-        fontSize: 10,
-        fontWeight: '400',
-        marginBottom: 2,
     },
     blockText: {
-        color: '#334155',
         fontSize: 11,
-        fontWeight: '500',
+        fontWeight: '700',
         lineHeight: 14,
+        marginBottom: 2,
+    },
+    blockTextTime: {
+        fontSize: 9,
+        fontWeight: '600',
     },
 });

@@ -1,13 +1,17 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { User, LogOut, Bell, Shield, HelpCircle, Moon, Book, Award, GraduationCap } from 'lucide-react-native';
+import { User, LogOut, Bell, Shield, HelpCircle, Moon, Book, Award, GraduationCap, CalendarDays } from 'lucide-react-native';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { useMySchedule } from '../hooks/useMySchedule';
+import { useNavigation } from '@react-navigation/native';
 
 export function ProfileScreen() {
     const { logout, user } = useAuth();
     const { isDark, toggleTheme, colors } = useTheme();
+    const navigation = useNavigation<any>();
+    const { latestRegistration, loading: scheduleLoading } = useMySchedule();
 
     // Calculate academic stats
     const studentData = user?.studentData;
@@ -66,6 +70,41 @@ export function ProfileScreen() {
                         <Text style={[styles.statLabel, { color: isDark ? '#94a3b8' : '#64748b' }]}>Credits</Text>
                     </View>
                 </View>
+
+                {/* Schedule Registration Card */}
+                <TouchableOpacity 
+                    style={[styles.userCard, { backgroundColor: colors.card, marginTop: 0, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 16 }]}
+                    onPress={() => navigation.navigate('Scheduling', { screen: 'My Schedule' })}
+                    activeOpacity={0.7}
+                >
+                    <View style={[styles.iconContainer, { backgroundColor: '#3b82f615', width: 48, height: 48, borderRadius: 12, marginRight: 0 }]}>
+                        <CalendarDays size={24} color="#3b82f6" />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                        <Text style={{ color: colors.text, fontSize: 16, fontWeight: '600', marginBottom: 4 }}>Semester Registration</Text>
+                        {scheduleLoading ? (
+                            <Text style={{ color: colors.muted, fontSize: 13 }}>Checking status…</Text>
+                        ) : !latestRegistration ? (
+                            <Text style={{ color: colors.muted, fontSize: 13 }}>No active registration</Text>
+                        ) : (
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                                <View style={{ 
+                                    width: 8, height: 8, borderRadius: 4, 
+                                    backgroundColor: latestRegistration.status === 'Approved' ? '#10b981' : 
+                                                     latestRegistration.status === 'Pending' ? '#f59e0b' : '#ef4444' 
+                                }} />
+                                <Text style={{ 
+                                    color: latestRegistration.status === 'Approved' ? '#10b981' : 
+                                           latestRegistration.status === 'Pending' ? '#f59e0b' : '#ef4444', 
+                                    fontSize: 13, fontWeight: '600' 
+                                }}>
+                                    {latestRegistration.status}
+                                </Text>
+                            </View>
+                        )}
+                    </View>
+                    <Text style={[styles.menuArrow, { color: isDark ? '#cbd5e1' : '#94a3b8' }]}>›</Text>
+                </TouchableOpacity>
 
                 {/* Menu Items */}
                 <View style={[styles.menuSection, { backgroundColor: colors.card }]}>

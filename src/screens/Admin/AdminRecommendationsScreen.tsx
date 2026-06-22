@@ -4,10 +4,12 @@ import {
   ActivityIndicator, RefreshControl, Alert, Switch,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Brain, Trash2, RefreshCw, Play, Zap } from 'lucide-react-native';
+import { Brain, Trash2, RefreshCw, Play, Zap, Menu, ChevronLeft } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { adminApi } from '../../services/api/adminApi';
 import type { AdminRlJob, RlJobStatus } from '../../services/api/types/admin.types';
+import { AdminDrawerModal } from '../../components/navigation/AdminDrawerModal';
+import { useNavigation } from '@react-navigation/native';
 
 const STATUS_COLORS: Record<RlJobStatus, string> = {
   Ready: '#22c55e',
@@ -23,6 +25,8 @@ export default function AdminRecommendationsScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [simulation, setSimulation] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
+  const navigation = useNavigation<any>();
 
   const load = useCallback(async (isRefresh = false) => {
     isRefresh ? setRefreshing(true) : setLoading(true);
@@ -124,6 +128,9 @@ export default function AdminRecommendationsScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginRight: 12 }}>
+          <ChevronLeft size={24} color={colors.text} />
+        </TouchableOpacity>
         <View style={[styles.headerIcon, { backgroundColor: '#a855f718' }]}>
           <Brain size={18} color="#a855f7" />
         </View>
@@ -131,6 +138,9 @@ export default function AdminRecommendationsScreen() {
           <Text style={[styles.headerTitle, { color: colors.text }]}>RL Recommendations</Text>
           <Text style={[styles.headerSub, { color: colors.muted }]}>{jobs.length} jobs</Text>
         </View>
+        <TouchableOpacity onPress={() => setDrawerVisible(true)} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <Menu size={24} color={colors.text} />
+        </TouchableOpacity>
       </View>
 
       {/* Status pills */}
@@ -174,6 +184,7 @@ export default function AdminRecommendationsScreen() {
           }
         />
       )}
+      <AdminDrawerModal visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
     </SafeAreaView>
   );
 }

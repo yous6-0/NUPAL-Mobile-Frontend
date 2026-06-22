@@ -29,6 +29,7 @@ import {
 } from '../../types/scheduling';
 import { ScheduleGridView } from '../../components/Scheduling/ScheduleGridView';
 import { CourseDetailModal } from '../../components/Scheduling/CourseDetailModal';
+import { saveDraft, loadDraft, clearDraft } from '../../utils/schedulePrefs';
 
 // ── Constants ──────────────────────────────────────────────────────────────
 const DAYS: DayOfWeek[] = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -72,10 +73,15 @@ export default function SmartRecommendationScreen() {
     const [computing,     setComputing]     = useState(false);
     const [previewBlock,  setPreviewBlock]  = useState<CourseSession[] | null>(null);
     const [previewCourse, setPreviewCourse] = useState<CourseSession | null>(null);
+    
+    const [resultFilterCourse, setResultFilterCourse] = useState<string | null>(null);
+    const [lastParams, setLastParams] = useState<string | null>(null);
+    const [draftLoaded, setDraftLoaded] = useState(false);
 
     // ── Backend-fetched data ──────────────────────────
     const [allCourseNames, setAllCourseNames] = useState<string[]>([]);
-    const [allInstructors, setAllInstructors] = useState<string[]>([]);
+    const [instructorsData, setInstructorsData] = useState<{tas: string[], doctors: string[]}>({tas: [], doctors: []});
+    const [topN, setTopN] = useState(5);
     const [courseMappings, setCourseMappings] = useState<CourseMapping[]>([]);
     const [rlRecommendedNames, setRlRecommendedNames] = useState<string[]>([]);
     const [activeSemester, setActiveSemester] = useState<string | null>(null);
@@ -85,32 +91,88 @@ export default function SmartRecommendationScreen() {
         schedulingApi.getCourseMappings().then(setCourseMappings).catch(() => {});
         schedulingApi.getActiveSemester().then(setActiveSemester).catch(() => {});
 
-        if (user?.studentData?.Account?.Id) {
-            const id = user.studentData.Account?.Id;
-            baseClient.get(`/api/students/${id}/rl-recommendation`)
+        // Resolve student ID — try multiple paths (PascalCase & camelCase)
+        const sd = user?.studentData as any;
+        const studentId = sd?.Account?.Id || sd?.Account?.id || sd?.account?.id || sd?.account?.Id || user?.id;
+
+        console.log('[SmartRec] Student ID resolved:', studentId);
+        console.log('[SmartRec] studentData keys:', sd ? Object.keys(sd) : 'null');
+        console.log('[SmartRec] Account keys:', sd?.Account ? Object.keys(sd.Account) : (sd?.account ? Object.keys(sd.account) : 'null'));
+
+        if (studentId) {
+            // Match web: add targetTrack & objectiveProfile query params
+            const params = new URLSearchParams({
+                targetTrack: 'general',
+                objectiveProfile: 'balanced',
+            });
+            const endpoint = `/api/students/${studentId}/rl-recommendation?${params.toString()}`;
+            console.log('[SmartRec] Fetching RL from:', endpoint);
+
+            baseClient.get(endpoint)
                 .then((res: any) => {
+                    console.log('[SmartRec] RL API response:', JSON.stringify(res).slice(0, 500));
                     if (res && res.courses && Array.isArray(res.courses)) {
-                        const recommendedList = Array.from(new Set(res.courses.map((c: any) => typeof c === 'string' ? c : c.id || c.name || c.courseId)));
+                        const recommendedList = Array.from(new Set(
+                            res.courses.map((c: any) => typeof c === 'string' ? c : c.id || c.name || c.courseId)
+                        ));
+                        console.log('[SmartRec] RL recommended courses:', recommendedList.length, recommendedList.slice(0, 5));
                         setRlRecommendedNames(recommendedList as string[]);
-                        if (useMyData) setSelectedNames(recommendedList as string[]);
+                        // If we haven't loaded a draft with advisorSelectedNames, populate from RL
+                        if (useMyData && !draftLoaded) setSelectedNames(recommendedList as string[]);
+                    } else {
+                        console.log('[SmartRec] RL response missing courses array. Keys:', res ? Object.keys(res) : 'null');
                     }
                 })
-                .catch(e => console.log('RL Fetch Error:', e));
+                .catch(e => console.log('[SmartRec] RL Fetch Error:', e));
+        } else {
+            console.log('[SmartRec] No student ID found, skipping RL fetch');
         }
     }, [user]);
 
+    // Load Draft on Mount
+    useEffect(() => {
+        loadDraft().then(draft => {
+            if (draft) {
+                if (draft.useMyData !== undefined && draft.useMyData !== null) setUseMyData(draft.useMyData);
+                if (draft.prefs) setPrefs(draft.prefs as SchedulePreferences);
+                
+                if (draft.useMyData === true && draft.advisorSelectedNames) {
+                    setSelectedNames(draft.advisorSelectedNames);
+                } else if (draft.useMyData === false && draft.manualSelectedNames) {
+                    setSelectedNames(draft.manualSelectedNames);
+                }
+            }
+            setDraftLoaded(true);
+        });
+    }, []);
+
+    // Save Draft on Change
+    useEffect(() => {
+        if (draftLoaded && useMyData !== null) {
+            saveDraft({
+                useMyData,
+                prefs,
+                manualSelectedNames: useMyData === false ? selectedNames : undefined,
+                advisorSelectedNames: useMyData === true ? selectedNames : undefined,
+            });
+        }
+    }, [useMyData, prefs, selectedNames, draftLoaded]);
+
     useEffect(() => {
         const lvl = prefs.level && prefs.level !== 'ALL' ? prefs.level : undefined;
-        Promise.all([
-            schedulingApi.getCourseNames(lvl),
-            schedulingApi.getInstructors(lvl),
-        ])
-            .then(([names, instructors]) => {
-                setAllCourseNames(names);
-                setAllInstructors(Array.from(new Set(instructors)));
-            })
+        schedulingApi.getCourseNames(lvl)
+            .then(names => setAllCourseNames(names))
             .catch(e => console.warn('Failed to load course metadata:', e));
     }, [prefs.level]);
+
+    useEffect(() => {
+        if (step === 2) {
+            const lvl = prefs.level && prefs.level !== 'ALL' ? prefs.level : undefined;
+            schedulingApi.getCategorizedInstructors(selectedNames, lvl)
+                .then(data => setInstructorsData(data))
+                .catch(e => console.warn('Failed to load instructors:', e));
+        }
+    }, [step, selectedNames, prefs.level]);
 
     // Compute Eligible Courses natively using the Eligibility Engine
     const eligibleCourses = useMemo(() => {
@@ -156,24 +218,19 @@ export default function SmartRecommendationScreen() {
 
     const displayCoursesByCategory = useMemo(() => {
         const q = query.toLowerCase().trim();
-        if (!useMyData) {
+        const grouped: Record<string, string[]> = {};
+
+        if (useMyData === true) {
+            // Sync with My Advisor: Show only RL Recommendations
+            if (rlRecommendedNames.length > 0) {
+                const rlFiltered = q ? rlRecommendedNames.filter(n => n.toLowerCase().includes(q)) : [...rlRecommendedNames];
+                if (rlFiltered.length > 0) grouped['Recommended for You'] = rlFiltered;
+            }
+        } else {
+            // Custom Configuration: Show All Available Courses
             const pool = allCourseNames;
             const filtered = q ? pool.filter(n => n.toLowerCase().includes(q)) : pool;
-            return { 'Catalogue': filtered };
-        }
-
-        const grouped: Record<string, string[]> = {};
-        if (rlRecommendedNames.length > 0) {
-            grouped['Recommended for You'] = [...rlRecommendedNames];
-        }
-
-        const rlNamesSet = new Set(rlRecommendedNames.map(n => n.toLowerCase()));
-        for (const item of eligibleCourses) {
-            if (q && !item.courseName.toLowerCase().includes(q)) continue;
-            if (rlNamesSet.has(item.courseName.toLowerCase())) continue;
-            const cat = item.category || 'Core';
-            if (!grouped[cat]) grouped[cat] = [];
-            grouped[cat].push(item.courseName);
+            if (filtered.length > 0) grouped['All Available Courses'] = filtered;
         }
 
         // Apply hideCompleted filter
@@ -187,7 +244,7 @@ export default function SmartRecommendationScreen() {
         }
 
         return grouped;
-    }, [useMyData, eligibleCourses, allCourseNames, query, rlRecommendedNames, prefs.hideCompleted, completedCourseBlockNames]);
+    }, [useMyData, allCourseNames, query, rlRecommendedNames, prefs.hideCompleted, completedCourseBlockNames]);
 
     // Auto-update Level if My Data is selected
     useEffect(() => {
@@ -198,8 +255,12 @@ export default function SmartRecommendationScreen() {
 
     const displayInstructors = useMemo(() => {
         const q = instrQuery.toLowerCase().trim();
-        return q ? allInstructors.filter((i: string) => i.toLowerCase().includes(q)) : allInstructors;
-    }, [allInstructors, instrQuery]);
+        const rawDocs = Array.isArray(instructorsData?.doctors) ? instructorsData.doctors : [];
+        const rawTas = Array.isArray(instructorsData?.tas) ? instructorsData.tas : (Array.isArray((instructorsData as any)?.tAs) ? (instructorsData as any).tAs : []);
+        const docs = q ? rawDocs.filter((i: string) => i.toLowerCase().includes(q)) : rawDocs;
+        const tas = q ? rawTas.filter((i: string) => i.toLowerCase().includes(q)) : rawTas;
+        return { docs, tas };
+    }, [instructorsData, instrQuery]);
 
     // ── Handlers ───────────────────────────────────────────────────────────
     const toggleCourseName = (name: string) =>
@@ -224,8 +285,13 @@ export default function SmartRecommendationScreen() {
     const handleGetRecommendations = useCallback(async () => {
         setComputing(true);
         setStep(3);
+        const currentParams = JSON.stringify({ useMyData, selectedNames, prefs });
+        setLastParams(currentParams);
+        
         try {
+            const isDefaultPrefs = JSON.stringify({ ...prefs, level: 'ALL' }) === JSON.stringify({ ...DEFAULT_PREFS, level: 'ALL' });
             const payload: RecommendationRequestPayload = {
+                MatchCoursesOnly: isDefaultPrefs,
                 Preferences: {
                     level:                prefs.level,
                     preferredDays:        prefs.preferredDays,
@@ -239,7 +305,7 @@ export default function SmartRecommendationScreen() {
                     scheduleType:         prefs.scheduleType,
                 },
                 DesiredCourseNames: selectedNames,
-                TopN: 5,
+                TopN: topN,
             };
             const res = await schedulingApi.getRecommendations(payload);
             setResults(res);
@@ -249,7 +315,20 @@ export default function SmartRecommendationScreen() {
         } finally {
             setComputing(false);
         }
-    }, [prefs, selectedNames]);
+    }, [prefs, selectedNames, topN, useMyData]);
+
+    const isDirty = lastParams !== null && lastParams !== JSON.stringify({ useMyData, selectedNames, prefs });
+
+    const displayedResults = useMemo(() => {
+        if (!resultFilterCourse) return results;
+        return results.filter(r => r.block.courses.some(c => c.courseName === resultFilterCourse || c.courseId === resultFilterCourse));
+    }, [results, resultFilterCourse]);
+
+    useEffect(() => {
+        if (step === 3 && !computing) {
+            handleGetRecommendations();
+        }
+    }, [topN]);
 
     const handleReset = () => {
         setStep(0);
@@ -259,6 +338,30 @@ export default function SmartRecommendationScreen() {
         setResults([]);
         setQuery('');
         setInstrQuery('');
+        setTopN(5);
+        setLastParams(null);
+        clearDraft();
+    };
+
+    const handleRegister = async (block: any) => {
+        try {
+            const studentId = user?.studentData?.Account?.Id || '';
+            const studentName = user?.studentData?.Account?.Name || 'Unknown';
+            const studentEmail = user?.studentData?.Account?.Email || '';
+            await schedulingApi.registerSchedule({
+                studentId,
+                studentName,
+                studentEmail,
+                selectedBlock: block,
+                isFromRecommendation: true,
+                isFromRl: useMyData === true,
+                isModified: false,
+            });
+            alert('Schedule registered successfully!');
+        } catch (e) {
+            console.warn('Register error:', e);
+            alert('Failed to register schedule.');
+        }
     };
 
     // ── Score badge color ──────────────────────────────────────────────────
@@ -296,16 +399,22 @@ export default function SmartRecommendationScreen() {
                     borderColor: useMyData === true ? colors.primary : colors.border,
                     borderWidth: useMyData === true ? 2 : 1,
                 }]}
-                onPress={() => setUseMyData(true)}
+                onPress={() => {
+                    setUseMyData(true);
+                    // Auto-fill selected courses from RL recommendations (matching web behavior)
+                    if (selectedNames.length === 0 && rlRecommendedNames.length > 0) {
+                        setSelectedNames([...rlRecommendedNames]);
+                    }
+                }}
                 activeOpacity={0.8}
             >
                 <View style={[styles.sourceIconWrap, { backgroundColor: colors.primary + '18' }]}>
                     <Database size={26} color={colors.primary} />
                 </View>
                 <View style={{ flex: 1 }}>
-                    <Text style={[styles.sourceTitle, { color: colors.text }]}>Use My Academic Data</Text>
+                    <Text style={[styles.sourceTitle, { color: colors.text }]}>Sync with My Advisor</Text>
                     <Text style={[styles.sourceDesc, { color: colors.muted }]}>
-                        Show only courses you are eligible to take based on your academic record and completed prerequisites.
+                        Auto-fill courses based on your recent advisor discussion.
                     </Text>
                 </View>
                 {useMyData === true && (
@@ -328,9 +437,9 @@ export default function SmartRecommendationScreen() {
                     <BookOpen size={26} color="#f59e0b" />
                 </View>
                 <View style={{ flex: 1 }}>
-                    <Text style={[styles.sourceTitle, { color: colors.text }]}>Browse All Courses</Text>
+                    <Text style={[styles.sourceTitle, { color: colors.text }]}>Custom Configuration</Text>
                     <Text style={[styles.sourceDesc, { color: colors.muted }]}>
-                        See the full catalogue for your level. Manually pick courses for your ideal schedule.
+                        Manually select courses from the full university catalog.
                     </Text>
                 </View>
                 {useMyData === false && (
@@ -374,11 +483,11 @@ export default function SmartRecommendationScreen() {
     const renderStep1 = () => (
         <ScrollView style={styles.stepContent} showsVerticalScrollIndicator={false}>
             <Text style={[styles.stepTitle, { color: colors.text }]}>
-                {useMyData ? 'Eligible Courses' : 'Select Courses'}
+                {useMyData ? 'Recommended Courses' : 'Select Courses'}
             </Text>
             <Text style={[styles.stepSub, { color: colors.muted }]}>
                 {useMyData
-                    ? "These are the courses you're eligible to take next semester. Pick the ones you want."
+                    ? "These are the courses recommended for you by the RL engine. Pick the ones you want."
                     : 'Choose courses you want included in your schedule.'}
             </Text>
 
@@ -386,7 +495,7 @@ export default function SmartRecommendationScreen() {
                 <View style={[styles.infoBanner, { backgroundColor: colors.primary + '14', borderColor: colors.primary + '40' }]}>
                     <Database size={14} color={colors.primary} />
                     <Text style={[styles.infoBannerText, { color: colors.primary }]}>
-                        Showing {eligibleCourses.length} eligible courses for {LEVELS.find(l => l.id === prefs.level)?.label}
+                        Showing {rlRecommendedNames.length} recommended courses for you
                     </Text>
                 </View>
             )}
@@ -406,6 +515,17 @@ export default function SmartRecommendationScreen() {
                     </TouchableOpacity>
                 )}
             </View>
+
+            <TouchableOpacity 
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, alignSelf: 'flex-start' }}
+                onPress={() => setPrefs(p => ({ ...p, hideCompleted: !p.hideCompleted }))}
+                activeOpacity={0.7}
+            >
+                <View style={[styles.checkbox, { width: 20, height: 20, borderRadius: 6, borderWidth: 1.5, borderColor: prefs.hideCompleted ? colors.primary : colors.border, backgroundColor: prefs.hideCompleted ? colors.primary : 'transparent' }]}>
+                    {prefs.hideCompleted && <Check size={12} color="#fff" />}
+                </View>
+                <Text style={{ color: colors.text, fontSize: 14, fontWeight: '500' }}>Hide completed courses</Text>
+            </TouchableOpacity>
 
             {Object.keys(displayCoursesByCategory).length === 0 && (
                 <Text style={[styles.emptyMsg, { color: colors.muted }]}>No courses match your search.</Text>
@@ -465,20 +585,44 @@ export default function SmartRecommendationScreen() {
                         </TouchableOpacity>
                     )}
                 </View>
-                <View style={styles.chipRow}>
-                    {displayInstructors.slice(0, 30).map(instr => {
-                        const on = prefs.preferredInstructors.includes(instr);
-                        return (
-                            <TouchableOpacity
-                                key={instr}
-                                style={[styles.smallChip, { backgroundColor: on ? colors.primary : colors.card, borderColor: on ? colors.primary : colors.border }]}
-                                onPress={() => toggleInstructor(instr)}
-                            >
-                                <Text style={[styles.smallChipText, { color: on ? '#fff' : colors.text }]}>{instr}</Text>
-                            </TouchableOpacity>
-                        );
-                    })}
-                </View>
+                {(displayInstructors.docs?.length ?? 0) > 0 && (
+                    <>
+                        <Text style={[styles.prefSubLabel, { color: colors.muted, marginTop: 8 }]}>Doctors</Text>
+                        <View style={styles.chipRow}>
+                            {displayInstructors.docs?.slice(0, 20).map((instr: string) => {
+                                const on = prefs.preferredInstructors.includes(instr);
+                                return (
+                                    <TouchableOpacity
+                                        key={instr}
+                                        style={[styles.smallChip, { backgroundColor: on ? colors.primary : colors.card, borderColor: on ? colors.primary : colors.border }]}
+                                        onPress={() => toggleInstructor(instr)}
+                                    >
+                                        <Text style={[styles.smallChipText, { color: on ? '#fff' : colors.text }]}>{instr}</Text>
+                                    </TouchableOpacity>
+                                );
+                            })}
+                        </View>
+                    </>
+                )}
+                {(displayInstructors.tas?.length ?? 0) > 0 && (
+                    <>
+                        <Text style={[styles.prefSubLabel, { color: colors.muted, marginTop: 8 }]}>Teaching Assistants</Text>
+                        <View style={styles.chipRow}>
+                            {displayInstructors.tas?.slice(0, 20).map((instr: string) => {
+                                const on = prefs.preferredInstructors.includes(instr);
+                                return (
+                                    <TouchableOpacity
+                                        key={instr}
+                                        style={[styles.smallChip, { backgroundColor: on ? colors.primary : colors.card, borderColor: on ? colors.primary : colors.border }]}
+                                        onPress={() => toggleInstructor(instr)}
+                                    >
+                                        <Text style={[styles.smallChipText, { color: on ? '#fff' : colors.text }]}>{instr}</Text>
+                                    </TouchableOpacity>
+                                );
+                            })}
+                        </View>
+                    </>
+                )}
                 {prefs.preferredInstructors.length > 0 && (
                     <Text style={[styles.selectionNote, { color: colors.primary }]}>
                         ✓ {prefs.preferredInstructors.length} selected
@@ -661,7 +805,44 @@ export default function SmartRecommendationScreen() {
                 </View>
             )}
 
-            {results.map((rec, idx) => {
+            {isDirty && !computing && results.length > 0 && (
+                <View style={{ backgroundColor: '#fffbeb', borderColor: '#fde68a', borderWidth: 1, borderRadius: 12, padding: 14, marginBottom: 16 }}>
+                    <Text style={{ color: '#b45309', fontSize: 13, fontWeight: '600', marginBottom: 8 }}>
+                        Preferences or courses have changed.
+                    </Text>
+                    <TouchableOpacity onPress={handleGetRecommendations} style={{ backgroundColor: '#f59e0b', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8, alignSelf: 'flex-start' }}>
+                        <Text style={{ color: '#fff', fontSize: 13, fontWeight: '700' }}>Refresh Results</Text>
+                    </TouchableOpacity>
+                </View>
+            )}
+
+            {results.length > 0 && !computing && (
+                <View style={{ marginBottom: 16 }}>
+                    <Text style={[styles.prefSubLabel, { color: colors.muted }]}>Filter results containing:</Text>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 6 }} contentContainerStyle={{ gap: 8 }}>
+                        <TouchableOpacity
+                            style={[styles.smallChip, { backgroundColor: resultFilterCourse === null ? colors.primary : colors.card, borderColor: resultFilterCourse === null ? colors.primary : colors.border }]}
+                            onPress={() => setResultFilterCourse(null)}
+                        >
+                            <Text style={[styles.smallChipText, { color: resultFilterCourse === null ? '#fff' : colors.text }]}>All</Text>
+                        </TouchableOpacity>
+                        {selectedNames.map(name => {
+                            const on = resultFilterCourse === name;
+                            return (
+                                <TouchableOpacity
+                                    key={name}
+                                    style={[styles.smallChip, { backgroundColor: on ? colors.primary : colors.card, borderColor: on ? colors.primary : colors.border }]}
+                                    onPress={() => setResultFilterCourse(name)}
+                                >
+                                    <Text style={[styles.smallChipText, { color: on ? '#fff' : colors.text }]}>{name}</Text>
+                                </TouchableOpacity>
+                            )
+                        })}
+                    </ScrollView>
+                </View>
+            )}
+
+            {displayedResults.map((rec, idx) => {
                 const sc = scoreColor(rec.matchScore);
                 return (
                     <View key={rec.block.blockId} style={[styles.recCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -701,19 +882,48 @@ export default function SmartRecommendationScreen() {
                             ))}
                         </View>
 
-                        {/* Preview button */}
-                        <TouchableOpacity
-                            style={[styles.previewBtn, { borderColor: colors.primary }]}
-                            onPress={() => setPreviewBlock(rec.block.courses)}
-                        >
-                            <Eye size={14} color={colors.primary} />
-                            <Text style={[styles.previewBtnText, { color: colors.primary }]}>Preview Schedule</Text>
-                        </TouchableOpacity>
+                        {/* Action buttons */}
+                        <View style={{ flexDirection: 'row', gap: 10 }}>
+                            <TouchableOpacity
+                                style={[styles.previewBtn, { flex: 1, borderColor: colors.primary }]}
+                                onPress={() => setPreviewBlock(rec.block.courses as any)}
+                            >
+                                <Eye size={14} color={colors.primary} />
+                                <Text style={[styles.previewBtnText, { color: colors.primary }]}>Preview</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                style={[styles.previewBtn, { flex: 1, backgroundColor: colors.primary, borderColor: colors.primary }]}
+                                onPress={() => handleRegister(rec.block)}
+                            >
+                                <Check size={14} color="#fff" />
+                                <Text style={[styles.previewBtnText, { color: '#fff' }]}>Add to Schedule</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 );
             })}
 
-            <View style={{ height: 80 }} />
+            {results.length > 0 && (
+                <View style={{ marginTop: 10, alignItems: 'center' }}>
+                    <Text style={[styles.prefSubLabel, { color: colors.muted }]}>Show more recommendations?</Text>
+                    <View style={styles.toggleRow}>
+                        {[5, 10, 20].map(n => {
+                            const on = topN === n;
+                            return (
+                                <TouchableOpacity
+                                    key={n}
+                                    style={[styles.toggleBtn, { paddingVertical: 8, backgroundColor: on ? colors.primary : colors.card, borderColor: on ? colors.primary : colors.border }]}
+                                    onPress={() => { setTopN(n); }}
+                                >
+                                    <Text style={[styles.toggleBtnText, { color: on ? '#fff' : colors.text }]}>Top {n}</Text>
+                                </TouchableOpacity>
+                            );
+                        })}
+                    </View>
+                </View>
+            )}
+
+            <View style={{ height: 100 }} />
         </ScrollView>
     );
 
@@ -742,12 +952,19 @@ export default function SmartRecommendationScreen() {
                     }]}
                     disabled={step === 0 && !canAdvanceStep0}
                     onPress={() => {
-                        if (step === 2) { handleGetRecommendations(); }
+                        // Allow user to go to Step 3 without re-fetching if results exist and are not dirty
+                        if (step === 2) {
+                            if (results.length > 0 && !isDirty) {
+                                setStep(3);
+                            } else {
+                                handleGetRecommendations();
+                            }
+                        }
                         else { setStep(s => (s + 1) as 1 | 2 | 3); }
                     }}
                 >
                     <Text style={styles.navBtnNextText}>
-                        {step === 2 ? (computing ? 'Computing…' : 'Get Recommendations') : 'Next'}
+                        {step === 2 ? (computing ? 'Computing…' : (results.length > 0 && !isDirty ? 'View Results' : 'Get Recommendations')) : 'Next'}
                     </Text>
                     {step < 2 && <ChevronRight size={18} color="#fff" />}
                 </TouchableOpacity>

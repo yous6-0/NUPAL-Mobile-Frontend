@@ -4,10 +4,12 @@ import {
   ActivityIndicator, RefreshControl, Alert, Modal, TextInput, ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { BookOpen, Plus, Trash2, Edit3, X, Search } from 'lucide-react-native';
+import { BookOpen, Plus, Trash2, Edit3, X, Search, Menu, ChevronLeft } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { adminApi } from '../../services/api/adminApi';
 import type { AdminCourseMapping, CourseMappingPayload } from '../../services/api/types/admin.types';
+import { AdminDrawerModal } from '../../components/navigation/AdminDrawerModal';
+import { useNavigation } from '@react-navigation/native';
 
 const EMPTY_FORM: CourseMappingPayload = { courseCode: '', courseNames: [], credits: 3, category: '' };
 
@@ -22,6 +24,8 @@ export default function AdminCourseMappingsScreen() {
   const [form, setForm] = useState<CourseMappingPayload>(EMPTY_FORM);
   const [namesStr, setNamesStr] = useState('');
   const [saving, setSaving] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
+  const navigation = useNavigation<any>();
 
   const load = useCallback(async (isRefresh = false) => {
     isRefresh ? setRefreshing(true) : setLoading(true);
@@ -125,6 +129,9 @@ export default function AdminCourseMappingsScreen() {
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={{ marginRight: 12 }}>
+          <ChevronLeft size={24} color={colors.text} />
+        </TouchableOpacity>
         <View style={[styles.headerIcon, { backgroundColor: '#f59e0b18' }]}>
           <BookOpen size={18} color="#f59e0b" />
         </View>
@@ -137,6 +144,9 @@ export default function AdminCourseMappingsScreen() {
         </TouchableOpacity>
         <TouchableOpacity onPress={handleDeleteAll} style={[styles.addBtn, { backgroundColor: '#ef444420' }]}>
           <Trash2 size={16} color="#ef4444" />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setDrawerVisible(true)} style={{ marginLeft: 8 }} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <Menu size={24} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -220,6 +230,7 @@ export default function AdminCourseMappingsScreen() {
           </ScrollView>
         </SafeAreaView>
       </Modal>
+      <AdminDrawerModal visible={drawerVisible} onClose={() => setDrawerVisible(false)} />
     </SafeAreaView>
   );
 }

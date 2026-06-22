@@ -5,7 +5,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { DashboardScreen } from '../screens/DashboardScreen';
 import { ChatScreen } from '../screens/ChatScreen';
 import { CareerHubScreen } from '../screens/CareerHubScreen';
-import { CourtReservationScreen } from '../screens/CourtReservationScreen';
 import { AboutScreen } from '../screens/AboutScreen';
 import { ContactScreen } from '../screens/ContactScreen';
 import { LoginScreen } from '../screens/LoginScreen';
@@ -22,6 +21,8 @@ import AdminStudentsScreen from '../screens/Admin/AdminStudentsScreen';
 import AdminRecommendationsScreen from '../screens/Admin/AdminRecommendationsScreen';
 import AdminCourseMappingsScreen from '../screens/Admin/AdminCourseMappingsScreen';
 import AdminBlocksScreen from '../screens/Admin/AdminBlocksScreen';
+import AdminRegistrationsScreen from '../screens/Admin/AdminRegistrationsScreen';
+import AdminMessagesScreen from '../screens/Admin/AdminMessagesScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -45,41 +46,29 @@ function MainTabs() {
         component={ChatScreen}
         options={{ tabBarLabel: 'Chatbot' }}
       />
-      {/* CourtReservation hidden for now - will be implemented in grad 2 */}
-      {/* <Tab.Screen
-        name="CourtReservation"
-        component={CourtReservationScreen}
-        options={{ tabBarLabel: 'Courts' }}
-      /> */}
-      <Tab.Screen
-        name="CareerHub"
-        component={CareerHubScreen}
-        options={{ tabBarLabel: 'Career Hub' }}
-      />
       <Tab.Screen
         name="Scheduling"
         component={SchedulingScreen}
         options={{ tabBarLabel: 'Schedule' }}
       />
+      <Tab.Screen
+        name="CareerHub"
+        component={CareerHubScreen}
+        options={{ tabBarLabel: 'Career Hub' }}
+      />
     </Tab.Navigator>
   );
 }
 
-function AdminTabs() {
+function AdminStack() {
   return (
-    <Tab.Navigator
-      tabBar={(props) => <BottomTabBar {...props} />}
-      screenOptions={{
-        headerShown: false,
-      }}
-      initialRouteName="Overview"
-    >
-      <Tab.Screen name="Overview" component={AdminDashboardScreen} options={{ tabBarLabel: 'Overview' }} />
-      <Tab.Screen name="Students" component={AdminStudentsScreen} options={{ tabBarLabel: 'Students' }} />
-      <Tab.Screen name="RLEngine" component={AdminRecommendationsScreen} options={{ tabBarLabel: 'RL Engine' }} />
-      <Tab.Screen name="Courses" component={AdminCourseMappingsScreen} options={{ tabBarLabel: 'Courses' }} />
-      <Tab.Screen name="Blocks" component={AdminBlocksScreen} options={{ tabBarLabel: 'Blocks' }} />
-    </Tab.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="Overview">
+      <Stack.Screen name="Overview" component={AdminDashboardScreen} />
+      <Stack.Screen name="Students" component={AdminStudentsScreen} />
+      <Stack.Screen name="RLEngine" component={AdminRecommendationsScreen} />
+      <Stack.Screen name="Courses" component={AdminCourseMappingsScreen} />
+      <Stack.Screen name="Blocks" component={AdminBlocksScreen} />
+    </Stack.Navigator>
   );
 }
 
@@ -94,6 +83,7 @@ export type RootStackParamList = {
   WelcomeFlow: undefined;
   StudentMindMap: undefined;
   Scheduling: undefined;
+  AdminRegistrations: undefined;
 };
 
 
@@ -115,12 +105,13 @@ export function AppNavigator() {
           }}
           initialRouteName="Main"
         >
-          <Stack.Screen name="Main" component={isAdmin ? AdminTabs : MainTabs} />
+          <Stack.Screen name="Main" component={isAdmin ? AdminStack : MainTabs} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
           <Stack.Screen name="About" component={AboutScreen} />
           <Stack.Screen name="Contact" component={ContactScreen} />
           <Stack.Screen name="AcademicPlan" component={AcademicPlanScreen} options={{ headerShown: false }} />
           <Stack.Screen name="StudentMindMap" component={StudentMindMap} options={{ headerShown: false }} />
+          <Stack.Screen name="AdminRegistrations" component={AdminRegistrationsScreen} options={{ headerShown: false }} />
         </Stack.Navigator>
       ) : (
         <Stack.Navigator
