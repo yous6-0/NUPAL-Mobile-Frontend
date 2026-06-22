@@ -9,6 +9,7 @@ export interface Colors {
   border: string;
   primary: string;
   danger: string;
+  muted: string;
 }
 
 // 2. Define the context type
@@ -26,6 +27,7 @@ const defaultColors: Colors = {
   border: '#e2e8f0',
   primary: '#3b82f6',
   danger: '#ef4444',
+  muted: '#64748b',
 };
 
 
@@ -53,6 +55,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     border: isDark ? '#475569' : '#e2e8f0',
     primary: '#3b82f6',
     danger: '#ef4444',
+    muted: isDark ? '#94a3b8' : '#64748b',
   };
 
   return (

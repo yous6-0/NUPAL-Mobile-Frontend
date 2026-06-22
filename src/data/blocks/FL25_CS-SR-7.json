@@ -1,0 +1,68 @@
+{
+  "block_id": "CS-SR-7",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02B",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 2 - F37"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 129"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fawzy",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 159"
+    },
+    {
+      "course_name": "Introduction to Big Data",
+      "section": "02",
+      "type": "L",
+      "instructor": "Ebrahim Abdelbaky",
+      "day": "Wednesday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Introduction to Big Data",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Salma Hegazy",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 9"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Noura Kassem, Amira Mahmoud",
+      "day": "Saturday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 2 - G18"
+    }
+  ]
+}

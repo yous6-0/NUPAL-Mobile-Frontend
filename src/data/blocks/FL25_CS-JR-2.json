@@ -1,0 +1,138 @@
+{
+  "block_id": "CS-JR-2",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "JR",
+  "courses": [
+    {
+      "course_name": "Project Management",
+      "section": "01A",
+      "type": "T",
+      "instructor": "Amr Abdelal",
+      "day": "Sunday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Software Engineering",
+      "section": "02",
+      "type": "L",
+      "instructor": "Mohamed Elgazzar",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Data Analysis",
+      "section": "02",
+      "type": "L",
+      "instructor": "Noha Saad",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 116"
+    },
+    {
+      "course_name": "Communication & Presentation Skills",
+      "section": "12",
+      "type": "L",
+      "instructor": "Maryse Riad",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - F38"
+    },
+    {
+      "course_name": "Communication & Presentation Skills",
+      "section": "12",
+      "type": "L",
+      "instructor": "Maryse Riad",
+      "day": "Monday",
+      "start_time": "14:30",
+      "end_time": "15:29",
+      "room": "University Building 2 - F23"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03A",
+      "type": "L",
+      "instructor": "Shahd Ayati",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "9:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Software Engineering",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Ahmed Metwaly",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 265"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03",
+      "type": "L",
+      "instructor": "Walid Abdelhamid",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 150"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "03",
+      "type": "L",
+      "instructor": "Ethan Abdelsalam",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 116"
+    },
+    {
+      "course_name": "Data Analysis",
+      "section": "02A",
+      "type": "L",
+      "instructor": "AlAmir Younis",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 265"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "03A",
+      "type": "T",
+      "instructor": "Haneen Mohamed",
+      "day": "Thursday",
+      "start_time": "9:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "03B",
+      "type": "T",
+      "instructor": "",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 350-B_undefined_default"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ahmed Taha",
+      "day": "Saturday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 138"
+    }
+  ]
+}

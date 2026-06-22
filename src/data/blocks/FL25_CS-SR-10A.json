@@ -1,0 +1,68 @@
+{
+  "block_id": "CS-SR-10A",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "04",
+      "type": "L",
+      "instructor": "Islam Abdelhaleem",
+      "day": "Monday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 359"
+    },
+    {
+      "course_name": "3D Computer Graphics and Visualization",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ahmed Elnokrashy",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 2 - B12 B"
+    },
+    {
+      "course_name": "3D Computer Graphics and Visualization",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Donia Nasr",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 8"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "04A",
+      "type": "L",
+      "instructor": "Malak Abdelsattar",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 2 - F37"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "04",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 306"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "04A",
+      "type": "L",
+      "instructor": "Yousef Abdelwahab, Amira Mahmoud",
+      "day": "Thursday",
+      "start_time": "11:30",
+      "end_time": "13:29",
+      "room": "University Building 1 - 150"
+    }
+  ]
+}

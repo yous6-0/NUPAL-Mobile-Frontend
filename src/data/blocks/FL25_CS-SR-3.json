@@ -1,0 +1,88 @@
+{
+  "block_id": "CS-SR-3",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Compiler Design",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Monday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 301"
+    },
+    {
+      "course_name": "Machine Intelligence",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 331"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fawzy",
+      "day": "Wednesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 159"
+    },
+    {
+      "course_name": "Introduction to Computer Architecture",
+      "section": "05",
+      "type": "L",
+      "instructor": "Salim Hegazy",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - B12 B"
+    },
+    {
+      "course_name": "Introduction to Computer Architecture",
+      "section": "05A",
+      "type": "L",
+      "instructor": "Wael Badawy",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 264"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Thursday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 350-A"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Noura Kassem, Amira Mahmoud",
+      "day": "Saturday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - G18"
+    },
+    {
+      "course_name": "Machine Intelligence",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Shahd Noman",
+      "day": "Saturday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 148"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "block_id": "CS-SO-3",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SO",
+  "courses": [
+    {
+      "course_name": "Calculus III",
+      "section": "04A",
+      "type": "T",
+      "instructor": "Reem Ali",
+      "day": "Sunday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 350-B"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "01C",
+      "type": "L",
+      "instructor": "Haneen Mohamed",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "11:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Writing Skills",
+      "section": "02",
+      "type": "L",
+      "instructor": "Adham Zidan",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - F34"
+    },
+    {
+      "course_name": "Introduction to Probability & Statistics",
+      "section": "04",
+      "type": "L",
+      "instructor": "Bahaa Eldin Abo Elnaga",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 144"
+    },
+    {
+      "course_name": "Introduction to Probability & Statistics",
+      "section": "04A",
+      "type": "T",
+      "instructor": "Engy Abolwafa",
+      "day": "Monday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 358"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "01",
+      "type": "L",
+      "instructor": "Walid Abdelhamid",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 150"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "04",
+      "type": "L",
+      "instructor": "Mohamed Elbeltagy",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 311"
+    },
+    {
+      "course_name": "Writing Skills",
+      "section": "02",
+      "type": "L",
+      "instructor": "Adham Zidan",
+      "day": "Tuesday",
+      "start_time": "13:30",
+      "end_time": "14:29",
+      "room": "University Building 2 - F42"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "03",
+      "type": "L",
+      "instructor": "Reda Abdelbaset",
+      "day": "Wednesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 311"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "03A",
+      "type": "T",
+      "instructor": "Ahmad Muhammad",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - B12 B"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "01B",
+      "type": "T",
+      "instructor": "Silvana Girges",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "11:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Design and Analysis of Algorithms",
+      "section": "02",
+      "type": "L",
+      "instructor": "Shereen Taie",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 134"
+    }
+  ]
+}

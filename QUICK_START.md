@@ -1,75 +1,69 @@
 # Quick Start Guide
 
-## 🚀 Running the App
+## 🚀 Get Started in 3 Steps
 
-### Step 1: Install Dependencies
-```bash
-cd NUPAL-Mobile
-npm install
+### Step 1: Update API Configuration
+Edit `src/config/env.ts`:
+
+```typescript
+BASE_URL: __DEV__ 
+  ? 'http://172.21.176.1:5009'  // ✅ Already configured for physical device
+  // OR 'http://10.0.2.2:5009'  // Android Emulator
+  // OR 'http://localhost:5009'  // iOS Simulator
+  : 'https://your-production-api.com',
 ```
 
-### Step 2: Start the Development Server
+**Note**: The IP address is already set to `172.21.176.1` for physical device testing.
+
+### Step 2: Start Backend
 ```bash
+cd NUPAL-Core-Services
+dotnet run --project NUPAL.Core.Api/NUPAL.Core.Api.csproj
+```
+
+Backend should run on: `http://localhost:5009`
+
+### Step 3: Start Mobile App
+```bash
+cd NUPAL-Mobile-Frontend
+npm install  # If first time
 npm start
 ```
 
-### Step 3: Run on Your Phone
+Then:
+- Press `a` for Android
+- Press `i` for iOS
+- Scan QR code with Expo Go app
 
-**Option A: Using Expo Go (Easiest)**
-1. Install **Expo Go** app on your phone:
-   - [Android](https://play.google.com/store/apps/details?id=host.exp.exponent)
-   - [iOS](https://apps.apple.com/app/expo-go/id982107779)
-2. Scan the QR code that appears in your terminal
-3. The app will open in Expo Go
+## 🧪 Test Credentials
 
-**Option B: Using Android Emulator**
-```bash
-npm run android
-```
+Use a student account from your MongoDB database:
+- Email: `student@example.com` (use real email from DB)
+- Password: `password123` (use real password from DB)
 
-**Option C: Using iOS Simulator (Mac only)**
-```bash
-npm run ios
-```
+## ✅ Quick Test
 
-**Option D: Using Web Browser**
-```bash
-npm run web
-```
+1. **Login** → Should navigate to Dashboard
+2. **Dashboard** → Should show student stats
+3. **Career Hub** → Search "software" → Should show jobs
+4. **Contact** → Submit form → Should show success
+5. **Chat** → Send message → Should show mock response
 
-## 📱 What's Included
+## 🐛 Troubleshooting
 
-✅ **Bottom Navigation Bar** - Dashboard, Chatbot, Career Hub, Home  
-✅ **Chat Interface** - Full chat functionality with message history  
-✅ **Home Screen** - With menu button  
-✅ **Login Screen** - Authentication entry point  
-✅ **Responsive Design** - Optimized for mobile devices  
+### "Network request failed"
+- Check API URL in `env.ts`
+- Ensure backend is running
+- For physical device: use computer IP
 
-## 🎯 Next Steps
+### "401 Unauthorized"
+- Token expired → Logout and login again
+- Check backend JWT configuration
 
-1. Test the app on your phone using Expo Go
-2. Customize screens and add more features
-3. Add authentication logic
-4. Implement chat history persistence
-5. Add more screens and functionality
+### Jobs not loading
+- Backend scraping may take time
+- Check backend logs
 
-## ⚠️ Troubleshooting
+---
 
-**App won't start?**
-- Make sure you're in the `NUPAL-Mobile` directory
-- Run `npm install` again
-- Clear cache: `npx expo start -c`
-
-**Can't scan QR code?**
-- Make sure phone and computer are on the same Wi-Fi network
-- Try using tunnel mode: `npx expo start --tunnel`
-
-**TypeScript errors?**
-- Run `npm install` to ensure all dependencies are installed
-- Check that all files are saved
-
-## 📞 Need Help?
-
-Check the main README.md for more detailed information.
-
-
+**Need Help?** See `PRE_FLIGHT_CHECK.md` for detailed troubleshooting.

@@ -1,0 +1,98 @@
+{
+  "block_id": "CS-SO-8",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SO",
+  "courses": [
+    {
+      "course_name": "English II (3 cr hrs)",
+      "section": "03",
+      "type": "L",
+      "instructor": "Rania Elkhayat",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 2 - F47"
+    },
+    {
+      "course_name": "English II (3 cr hrs)",
+      "section": "03",
+      "type": "L",
+      "instructor": "Rania Elkhayat",
+      "day": "Sunday",
+      "start_time": "12:30",
+      "end_time": "13:29",
+      "room": "University Building 2 - F44"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus I",
+      "section": "02",
+      "type": "L",
+      "instructor": "Ahmed Haggag",
+      "day": "Monday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 144"
+    },
+    {
+      "course_name": "Introduction to Programming",
+      "section": "01",
+      "type": "L",
+      "instructor": "Heba Aslan",
+      "day": "Monday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 350-A"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "02",
+      "type": "L",
+      "instructor": "Walid Abdelhamid",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 150"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "02C",
+      "type": "L",
+      "instructor": "Shahd Ayati",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "13:29",
+      "room": "University Building 1 - 28"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus I",
+      "section": "02B",
+      "type": "T",
+      "instructor": "Eman Ibrahim",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 364"
+    },
+    {
+      "course_name": "Introduction to Programming",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Habiba Ibrahim, Karim Eltohamy",
+      "day": "Wednesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 052"
+    },
+    {
+      "course_name": "Electric Circuits (CS)",
+      "section": "02B",
+      "type": "T",
+      "instructor": "Haneen Mohamed",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "9:29",
+      "room": "University Building 2 - G26"
+    }
+  ]
+}

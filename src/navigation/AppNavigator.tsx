@@ -5,7 +5,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { DashboardScreen } from '../screens/DashboardScreen';
 import { ChatScreen } from '../screens/ChatScreen';
 import { CareerHubScreen } from '../screens/CareerHubScreen';
-import { CourtReservationScreen } from '../screens/CourtReservationScreen';
 import { AboutScreen } from '../screens/AboutScreen';
 import { ContactScreen } from '../screens/ContactScreen';
 import { LoginScreen } from '../screens/LoginScreen';
@@ -16,6 +15,14 @@ import { useAuth } from '../auth/AuthContext';
 import { BottomTabBar } from '../components/navigation/BottomTabBar';
 import AcademicPlanScreen from '../screens/AcademicPlanScreen';
 import StudentMindMap from '../screens/StudentMindMap';
+import { SchedulingScreen } from '../screens/SchedulingScreen';
+import AdminDashboardScreen from '../screens/Admin/AdminDashboardScreen';
+import AdminStudentsScreen from '../screens/Admin/AdminStudentsScreen';
+import AdminRecommendationsScreen from '../screens/Admin/AdminRecommendationsScreen';
+import AdminCourseMappingsScreen from '../screens/Admin/AdminCourseMappingsScreen';
+import AdminBlocksScreen from '../screens/Admin/AdminBlocksScreen';
+import AdminRegistrationsScreen from '../screens/Admin/AdminRegistrationsScreen';
+import AdminMessagesScreen from '../screens/Admin/AdminMessagesScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -40,9 +47,9 @@ function MainTabs() {
         options={{ tabBarLabel: 'Chatbot' }}
       />
       <Tab.Screen
-        name="CourtReservation"
-        component={CourtReservationScreen}
-        options={{ tabBarLabel: 'Courts' }}
+        name="Scheduling"
+        component={SchedulingScreen}
+        options={{ tabBarLabel: 'Schedule' }}
       />
       <Tab.Screen
         name="CareerHub"
@@ -50,6 +57,18 @@ function MainTabs() {
         options={{ tabBarLabel: 'Career Hub' }}
       />
     </Tab.Navigator>
+  );
+}
+
+function AdminStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="Overview">
+      <Stack.Screen name="Overview" component={AdminDashboardScreen} />
+      <Stack.Screen name="Students" component={AdminStudentsScreen} />
+      <Stack.Screen name="RLEngine" component={AdminRecommendationsScreen} />
+      <Stack.Screen name="Courses" component={AdminCourseMappingsScreen} />
+      <Stack.Screen name="Blocks" component={AdminBlocksScreen} />
+    </Stack.Navigator>
   );
 }
 
@@ -63,15 +82,19 @@ export type RootStackParamList = {
   Landing: undefined;
   WelcomeFlow: undefined;
   StudentMindMap: undefined;
+  Scheduling: undefined;
+  AdminRegistrations: undefined;
 };
 
 
 export function AppNavigator() {
-  const { user, loading, hasSeenWelcome } = useAuth();
+  const { user, loading, hasSeenWelcome, isAdmin } = useAuth();
 
   if (loading) {
     return null;
   }
+
+  console.log('[AppNavigator] State:', { user: !!user, loading, hasSeenWelcome });
 
   return (
     <NavigationContainer>
@@ -80,21 +103,22 @@ export function AppNavigator() {
           screenOptions={{
             headerShown: false,
           }}
+          initialRouteName="Main"
         >
-          <Stack.Screen name="Main" component={MainTabs} />
+          <Stack.Screen name="Main" component={isAdmin ? AdminStack : MainTabs} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
           <Stack.Screen name="About" component={AboutScreen} />
           <Stack.Screen name="Contact" component={ContactScreen} />
           <Stack.Screen name="AcademicPlan" component={AcademicPlanScreen} options={{ headerShown: false }} />
           <Stack.Screen name="StudentMindMap" component={StudentMindMap} options={{ headerShown: false }} />
-
+          <Stack.Screen name="AdminRegistrations" component={AdminRegistrationsScreen} options={{ headerShown: false }} />
         </Stack.Navigator>
       ) : (
         <Stack.Navigator
           screenOptions={{
             headerShown: false,
           }}
-          initialRouteName={hasSeenWelcome ? 'Landing' : 'WelcomeFlow'}
+          initialRouteName='WelcomeFlow'
         >
           <Stack.Screen name="WelcomeFlow" component={WelcomeFlowScreen} />
           <Stack.Screen name="Landing" component={LandingScreen} />

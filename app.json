@@ -3,6 +3,9 @@
     "name": "NUPAL",
     "slug": "nupal-mobile",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },  
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -13,7 +16,12 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nupal.mobile"
+      "bundleIdentifier": "com.nupal.mobile",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -22,10 +30,19 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.nupal.mobile"
+      "package": "com.nupal.mobile",
+      "usesCleartextTraffic": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6ecd3958-6c49-4b45-8593-0d150755a2b2"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/6ecd3958-6c49-4b45-8593-0d150755a2b2"
     }
   }
 }

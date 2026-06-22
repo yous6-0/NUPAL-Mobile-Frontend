@@ -1,0 +1,128 @@
+{
+  "block_id": "CS-SR-2A",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SR",
+  "courses": [
+    {
+      "course_name": "Introduction to Big Data",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Monier Lawande",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 9"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Monday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 301"
+    },
+    {
+      "course_name": "Machine Intelligence",
+      "section": "02",
+      "type": "L",
+      "instructor": "Sahar Fouad",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 331"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ethar Abdelsalam",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 364"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sahar Fawzy",
+      "day": "Tuesday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 145"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "05A",
+      "type": "T",
+      "instructor": "Ganat Mohamed",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 2 - G26"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "01A",
+      "type": "T",
+      "instructor": "Eman Ibrahim",
+      "day": "Wednesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 350-B"
+    },
+    {
+      "course_name": "Introduction to Big Data",
+      "section": "01",
+      "type": "L",
+      "instructor": "Ebrahim Abdelbaky",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Introduction to Computer Networks",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Lamiaa Hassan",
+      "day": "Thursday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 359"
+    },
+    {
+      "course_name": "Project Management",
+      "section": "05",
+      "type": "L",
+      "instructor": "Mohamed Abdelfattah",
+      "day": "Thursday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 306"
+    },
+    {
+      "course_name": "Compiler Design",
+      "section": "01A",
+      "type": "L",
+      "instructor": "Noura Kassem, Amira Mahmoud",
+      "day": "Saturday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - G18"
+    },
+    {
+      "course_name": "Machine Intelligence",
+      "section": "02A",
+      "type": "L",
+      "instructor": "Shahd Noman",
+      "day": "Saturday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 148"
+    }
+  ]
+}

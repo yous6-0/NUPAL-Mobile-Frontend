@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { MessageSquare, Briefcase, BookOpen, ArrowRight } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useAuth } from '../auth/AuthContext';
 
 const { width } = Dimensions.get('window');
 
@@ -44,16 +45,17 @@ const slides: Slide[] = [
 
 export function WelcomeFlowScreen() {
     const navigation = useNavigation();
+    const { user, completeWelcome } = useAuth();
     const [currentIndex, setCurrentIndex] = useState(0);
     const flatListRef = useRef<FlatList>(null);
 
     const handleSkip = async () => {
-        await AsyncStorage.setItem('welcome:completed', 'true');
+        await completeWelcome();
         (navigation as any).navigate('Landing');
     };
 
     const handleGetStarted = async () => {
-        await AsyncStorage.setItem('welcome:completed', 'true');
+        await completeWelcome();
         (navigation as any).navigate('Landing');
     };
 

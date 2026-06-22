@@ -1,0 +1,108 @@
+{
+  "block_id": "CS-SO-7B",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SO",
+  "courses": [
+    {
+      "course_name": "Data Structures and Algorithms",
+      "section": "04B",
+      "type": "L",
+      "instructor": "Bassant Farouk",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 053"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "05B",
+      "type": "T",
+      "instructor": "Enjoy Tharwat",
+      "day": "Monday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 2 - B12 B"
+    },
+    {
+      "course_name": "English II (3 cr hrs)",
+      "section": "04",
+      "type": "L",
+      "instructor": "Rania Elkhayat",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "13:29",
+      "room": "University Building 1 - 216-A"
+    },
+    {
+      "course_name": "Physics I",
+      "section": "04B",
+      "type": "T",
+      "instructor": "Esraa Abdelfattah",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 359"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus II",
+      "section": "01B",
+      "type": "T",
+      "instructor": "Hager Eldaadaa",
+      "day": "Tuesday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 129"
+    },
+    {
+      "course_name": "Physics I",
+      "section": "04B",
+      "type": "L",
+      "instructor": "",
+      "day": "Wednesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 32_undefined_default"
+    },
+    {
+      "course_name": "Physics I",
+      "section": "04",
+      "type": "L",
+      "instructor": "Nouran Abdelrazek",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 148"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "05",
+      "type": "L",
+      "instructor": "Muhammed Hammad",
+      "day": "Saturday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Data Structures and Algorithms",
+      "section": "04",
+      "type": "L",
+      "instructor": "Hadeer Hosny",
+      "day": "Saturday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 116"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus II",
+      "section": "01",
+      "type": "L",
+      "instructor": "Afaf Mokhtar",
+      "day": "Saturday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 148"
+    }
+  ]
+}

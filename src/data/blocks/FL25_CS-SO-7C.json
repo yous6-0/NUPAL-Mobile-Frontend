@@ -1,0 +1,78 @@
+{
+  "block_id": "CS-SO-7C",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "SO",
+  "courses": [
+    {
+      "course_name": "Analytical Geometry & Calculus II",
+      "section": "02A",
+      "type": "T",
+      "instructor": "Hager Eldaadaa",
+      "day": "Sunday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 216-A"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "04B",
+      "type": "T",
+      "instructor": "Ahmed Saber",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 2 - B12 B"
+    },
+    {
+      "course_name": "Analytical Geometry & Calculus II",
+      "section": "02",
+      "type": "L",
+      "instructor": "Afaf Mokhtar",
+      "day": "Sunday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 139"
+    },
+    {
+      "course_name": "Data Structures and Algorithms",
+      "section": "05A",
+      "type": "L",
+      "instructor": "Mohamed Murad",
+      "day": "Monday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 053"
+    },
+    {
+      "course_name": "English II (3 cr hrs)",
+      "section": "04",
+      "type": "L",
+      "instructor": "Rania Elkhayat",
+      "day": "Tuesday",
+      "start_time": "10:30",
+      "end_time": "13:29",
+      "room": "University Building 1 - 216-A"
+    },
+    {
+      "course_name": "Data Structures and Algorithms",
+      "section": "05",
+      "type": "L",
+      "instructor": "Sameh Salem",
+      "day": "Saturday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 139"
+    },
+    {
+      "course_name": "Discrete Mathematics",
+      "section": "04",
+      "type": "L",
+      "instructor": "Muhammed Hammad",
+      "day": "Saturday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 134"
+    }
+  ]
+}

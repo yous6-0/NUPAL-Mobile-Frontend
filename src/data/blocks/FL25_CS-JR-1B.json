@@ -1,0 +1,88 @@
+{
+  "block_id": "CS-JR-1B",
+  "semester": "Fall 2025",
+  "major": "CS",
+  "level": "JR",
+  "courses": [
+    {
+      "course_name": "Calculus III",
+      "section": "03B",
+      "type": "T",
+      "instructor": "Doaa Hussien",
+      "day": "Sunday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 350-B"
+    },
+    {
+      "course_name": "Advanced Computer Programming & Concept",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Abdullah Hegazy",
+      "day": "Sunday",
+      "start_time": "16:30",
+      "end_time": "18:29",
+      "room": "University Building 1 - 264"
+    },
+    {
+      "course_name": "Design and Analysis of Algorithms",
+      "section": "01B",
+      "type": "L",
+      "instructor": "Bassant Farouk",
+      "day": "Monday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 264"
+    },
+    {
+      "course_name": "Calculus III",
+      "section": "03",
+      "type": "L",
+      "instructor": "Mohamed Elbeltagy",
+      "day": "Tuesday",
+      "start_time": "8:30",
+      "end_time": "10:29",
+      "room": "University Building 1 - 311"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "03",
+      "type": "L",
+      "instructor": "Ethar Abdelsalam",
+      "day": "Tuesday",
+      "start_time": "14:30",
+      "end_time": "16:29",
+      "room": "University Building 1 - 116"
+    },
+    {
+      "course_name": "Design and Analysis of Algorithms",
+      "section": "01",
+      "type": "L",
+      "instructor": "Shereen Taie",
+      "day": "Thursday",
+      "start_time": "10:30",
+      "end_time": "12:29",
+      "room": "University Building 1 - 134"
+    },
+    {
+      "course_name": "Differential Equations",
+      "section": "03B",
+      "type": "T",
+      "instructor": "",
+      "day": "Thursday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 350-B_undefined_default"
+    },
+    {
+      "course_name": "Advanced Computer Programming & Concept",
+      "section": "01",
+      "type": "L",
+      "instructor": "Sameh Salem",
+      "day": "Saturday",
+      "start_time": "12:30",
+      "end_time": "14:29",
+      "room": "University Building 1 - 139"
+    }
+  ]
+}
